@@ -1,0 +1,221 @@
+Installing Vlasiator is easy and straightforward!
+
+These steps should be taken:
+* Install libraries 
+* Make new makefile for your machine in MAKE folder
+* Compile!
+
+Here are some general steps. More machine-specific details may be detailed on one of the following pages:
+
+* [Cray XC40/30 (Voima, Sisu, Hornet)](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator----Cray-XC40-30)
+
+### 1. Install libraries
+
+Vlasiator needs a number of libraries:
+ * [DCCRG](https://github.com/fmihpc/dccrg) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#dccrg))
+ * [Zoltan](http://www.cs.sandia.gov/zoltan/) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#zoltan))
+ * [Boost](http://www.boost.org/) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#boost))
+ * [Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#eigen))
+ * [Vectorclass](http://www.agner.org/optimize/#vectorclass) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#vectorclass))
+ * [Phiprof](https://github.com/fmihpc/phiprof) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#phiprof))
+ * [VLSV](https://github.com/fmihpc/vlsv) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#vlsv))
+ * MPI
+ * C++11 compiler with OpenMP >=3 support
+
+And also a number of optional but useful libraries
+ * [Jemalloc](www.canonware.com/jemalloc/download.html) Memory allocator with reduced memory fragmentation ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#jemalloc))
+ * [Papi](http://icl.cs.utk.edu/papi/) Memory measurement, module often available ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#papi))
+ 
+Additionally the vlsv2silo [[tools|Vlasiator-(CXX)-tools]] also need:
+ * [Silo](https://wci.llnl.gov/codes/silo/)([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#silo))
+
+On debian-based system (such as ubuntu and cubbli), some of the dependencies are provided as packages, installable via `apt-get install libeigen3-dev libboost-dev libboost-program-options-dev libsilo-dev libopenmpi-dev`
+
+use of the boost-latest ppa (https://launchpad.net/~boost-latest/+archive/ppa) ppa is reccomended on ubuntu.
+
+See detailed library installation instructions at the end of this page.
+
+### 2. Make new makefile
+
+The main makefile is in the vlasiator main folder. There should be no need to modify that. All settings are in a separate machine specific file that is in the MAKE folder, where compiler names, compiler flags and library locations are set. In the MAKE folder there are several examples from various machines. The file name is Makefile.machine_name, where machine_name is whatever you want to call your machine. It is best to start from a makefile that is similar to the machine you are compiling on. The Makefile.home corresponds to a Linux computer with all libraries in ${HOME}/lib and ${HOME}/include.
+
+### 3. Compile!
+
+After one has created the makefile, one should set an environment variable with the name of your machine, matching the name used for the MAKE/Makefile.machine_name file. For example, to use the home makefile one can set it like this:
+```
+export VLASIATOR_ARCH=home
+```
+To make the environment variable one can put it into the initialization files for your shell, e.g. .profile.
+
+The one can simply
+```
+make clean
+make -j 12
+make clean 
+make -j 12 tools
+```
+To make vlasiator and then the [[tools|Vlasiator-(CXX)-tools]].
+
+## Detailed installation instructions for Libraries
+
+### DCCRG
+
+DCCRG is a pure header library so one just needs to fetch it and make sure it is included (see Makefile.your-arch).
+
+```
+git clone git@github.com:fmihpc/dccrg.git
+```
+DCCRG needs a few libraries, the instructions for installing them are on this page. Further instructions can also be found in dccrg wiki: https://github.com/fmihpc/dccrg/wiki
+
+
+### Boost
+
+Boost (http://www.boost.org/) provides Vlasiator (and DCCRG) with some datastructures that are not in the pre C++11 standard. We also use the [program options](http://www.boost.org/doc/libs/1_55_0/doc/html/program_options.html) module for reading cfg parameters (with some wrapper functions).
+
+Temporary note for taito-cluster on August 17th, 2015: The newest version of trilinos fails to compile. Switching over to the previous version seems to alleviate the situation.
+`module swap cray-trilinos/11.12.1.4 cray-trilinos/11.12.1.3`
+
+#### Debian-based systems
+
+On debian-based system (such as ubuntu and cubbli) boost is installable via 
+`apt-get install libboost-dev libboost-program-options-dev`
+Use of the boost-latest ppa (https://launchpad.net/~boost-latest/+archive/ppa) ppa is reccomended on ubuntu.
+
+#### Cray XC platform
+One can use the Trillinos module:
+```
+module load cray-trilinos
+```
+
+And add to Makefile.your-arch:
+```
+INC_BOOST = -I$(CRAY_TRILINOS_PREFIX_DIR)/include/boost
+INC_BOOST = -L$(CRAY_TRILINOS_PREFIX_DIR)/lib -lboost_program_options
+```
+
+### Other platforms
+On other platforms you can follow the instructions on DCCRG's wiki.(https://github.com/fmihpc/dccrg/wiki/Install). Boost is mostly a header library, so we only need to compile the program options module. Note that bost MPI is not needed as we do not use that mode of DCCRG. 
+
+
+
+
+### Zoltan
+Download from http://www.cs.sandia.gov/Zoltan/
+
+This library is used for load balancing.
+
+#### Cray XC
+As for boost, we can use the cray-trillinos module.
+```
+module load cray-trilinos
+```
+
+Define in Makefile.your-arch:
+```
+INC_ZOLTAN = -I$(CRAY_TRILINOS_PREFIX_DIR)/include
+LIB_ZOLTAN = -I$(CRAY_TRILINOS_PREFIX_DIR)/lib -lzoltan
+```
+#### Taito
+On taito (CSC), use the curie instructions but do change the installation folder to $USERAPPL. Sample installation with gcc (change the version numbers to relevant ones):
+```
+cd
+module swap intel gcc
+mkdir zoltan-build  
+cd zoltan-build
+sed -i -e 's@typedef long ssize_t;@//typedef long ssize_t;@' ../Zoltan_v3.8/src/driver/dr_compress_const.h
+export CC=mpicc  
+export CXX=mpicxx  
+export FC=mpif90  
+export CFLAGS="-std=c99"  
+export CXXFLAGS="-std=c++0x"
+../Zoltan_v3.8/configure --prefix=$USERAPPL/libraries/RELEVANT_PATH --enable-mpi --with-mpi-compilers --with-gnumake --with-id-type=ullong
+make -j 8
+make install
+```
+
+#### Others
+You can follow the installation instructions on DCCRG's wiki.(https://github.com/fmihpc/dccrg/wiki/Install).
+
+### Vectorclass
+Download Vectorclass library from: http://www.agner.org/optimize/
+
+We use this to vectorize Vlasov propagation with SSE2/AVX. It is a header library so the header files only need to be placed in a include folder.
+
+### phiprof
+Download version 1.0 from: https://github.com/fmihpc/phiprof/releases 
+
+Used for runtime performance tracking.
+
+In the src folder there is a simple Makefile. Edit that to support you machine and make.- The library will then be in the phiprof include and lib folders. Note that current master in the github repository is v2.0 which is incompatitable with Vlasiator (will switch to 2.0 soon).
+
+### vlsv
+Download from https://github.com/fmihpc/vlsv.
+
+This is the file format/io library.
+
+Installation instructions:
+ * Create a Makefile.machine_name file based on the existing ones
+ * Change ARCH at the top of the Makefile to you new Makefile.ARCH
+ * make
+
+Plugin instructions TBD
+
+### papi
+Download from http://icl.cs.utk.edu/papi/
+
+Papi is optional, and only needed if CXXFLAGS += -DPAPI_MEM is defined in the makefile. It can provide information on the actual memory usage of Vlasiator. Most of the time papi is pre-installed on supercomputers and clusters and can often be loaded with `module load papi`.
+
+If not, it can most of the time be compiled with the typical method:
+```
+wget http://icl.cs.utk.edu/projects/papi/downloads/papi-5.4.3.tar.gz
+tar xf papi-5.4.3.tar.gz
+cd papi-5.4.3/src
+./configure --prefix=${HOME}/libraries/papi
+make
+make install
+```
+###jemalloc
+Download from http://www.canonware.com/jemalloc/download.html
+
+jemalloc is an optional replacement for the normal malloc/free routines. It is optimized for minimizing memory fragmentation, and it can be of tremendous importance and is strongly recommended, see #25 
+
+To compile one would typically do something like this (replace prefix path with the correct one, and update version if there is a newer one)
+```
+wget -O jemalloc-4.0.4.tar.bz2 https://github.com/jemalloc/jemalloc/releases/download/4.0.4/jemalloc-4.0.4.tar.bz2
+tar xf jemalloc-4.0.4.tar.bz2
+cd jemalloc-4.0.4
+./configure --prefix=${HOME}/libraries/jemalloc --with-jemalloc-prefix=je_
+make
+make install
+```
+
+### Eigen
+Download latest version from http://eigen.tuxfamily.org/index.php?title=Main_Page. One does not need to compile anything, it is enough to copy the Eigen sub-folder. Replace in the following instructions the version and paths:
+```
+wget http://bitbucket.org/eigen/eigen/get/3.2.8.tar.bz2
+tar -xvf 3.2.8.tar.bz2
+cp -r eigen-eigen-07105f7124f9/Eigen $HOME/libraries/eigen
+```
+
+### Silo
+Fileformat. Used by vlsv2silo to convert vslv files into Silo files that 
+can be opened directly with VisIt visualization tool without extra plugins. 
+The tool is a legacy tool, and in most cases there is no need to install silo.
+
+On debian-based system (such as ubuntu and cubbli) it is installable via
+`apt-get install libsilo-dev `
+
+On other platforms it can be downloaded from: https://wci.llnl.gov/codes/silo/downloads.html
+
+If compiled on a Cray, or other more special machines then one first needs to define compilers:
+```
+export CXX=CC
+export CC=cc 
+```
+
+Then configure and make:
+```
+./configure --disable-fortran --disable-silex --disable-browser --without-Qt-lib --without-x --prefix ${HOME}
+make -j 12
+make install
+```
