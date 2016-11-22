@@ -1,8 +1,9 @@
-# How to install and build
+# User documentation
 
 * [[Installing Vlasiator]]
 * [[Test Package]]
 
-# Development
+# Development documentation
 
+* [[How to write a project]]
 * [[Coding Style]]
