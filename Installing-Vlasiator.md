@@ -72,8 +72,6 @@ DCCRG needs a few libraries, the instructions for installing them are on this pa
 
 Boost (http://www.boost.org/) provides Vlasiator (and DCCRG) with some datastructures that are not in the pre C++11 standard. We also use the [program options](http://www.boost.org/doc/libs/1_55_0/doc/html/program_options.html) module for reading cfg parameters (with some wrapper functions).
 
-Temporary note for taito-cluster on August 17th, 2015: The newest version of trilinos fails to compile. Switching over to the previous version seems to alleviate the situation.
-`module swap cray-trilinos/11.12.1.4 cray-trilinos/11.12.1.3`
 
 #### Debian-based systems
 
@@ -93,8 +91,9 @@ INC_BOOST = -I$(CRAY_TRILINOS_PREFIX_DIR)/include/boost
 INC_BOOST = -L$(CRAY_TRILINOS_PREFIX_DIR)/lib -lboost_program_options
 ```
 
-### Other platforms
-On other platforms you can follow the instructions on DCCRG's wiki.(https://github.com/fmihpc/dccrg/wiki/Install). Boost is mostly a header library, so we only need to compile the program options module. Note that bost MPI is not needed as we do not use that mode of DCCRG. 
+#### Other platforms
+
+On other platforms you can follow the instructions on DCCRG's wiki.(https://github.com/fmihpc/dccrg/wiki/Install). Boost is mostly a header library, so we only need to compile the program options module. 
 
 
 
