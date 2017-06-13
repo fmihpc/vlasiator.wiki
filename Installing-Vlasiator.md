@@ -173,7 +173,7 @@ cd papi-5.4.3/src
 make
 make install
 ```
-###jemalloc
+### jemalloc
 Download from http://www.canonware.com/jemalloc/download.html
 
 jemalloc is an optional replacement for the normal malloc/free routines. It is optimized for minimizing memory fragmentation, and it can be of tremendous importance and is strongly recommended, see #25 
