@@ -141,11 +141,11 @@ Download Vectorclass library from: http://www.agner.org/optimize/
 We use this to vectorize Vlasov propagation with SSE2/AVX. It is a header library so the header files only need to be placed in a include folder.
 
 ### phiprof
-Download version 1.0 from: https://github.com/fmihpc/phiprof/releases 
+Download version 2.0 from: https://github.com/fmihpc/phiprof/releases 
 
 Used for runtime performance tracking.
 
-In the src folder there is a simple Makefile. Edit that to support you machine and make.- The library will then be in the phiprof include and lib folders. Note that current master in the github repository is v2.0 which is incompatitable with Vlasiator (will switch to 2.0 soon).
+In the src folder there is a simple Makefile. Edit that to support you machine and make.- The library will then be in the phiprof include and lib folders.
 
 ### vlsv
 Download from https://github.com/fmihpc/vlsv.
