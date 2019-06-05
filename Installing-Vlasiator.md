@@ -19,6 +19,7 @@ Vlasiator needs a number of libraries:
  * [Vectorclass](http://www.agner.org/optimize/#vectorclass) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#vectorclass))
  * [Phiprof](https://github.com/fmihpc/phiprof) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#phiprof))
  * [VLSV](https://github.com/fmihpc/vlsv) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#vlsv))
+ * [FsGrid](https://github.com/fmihpc/fsgrid) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#fsgrid))
  * MPI
  * C++11 compiler with OpenMP >=3 support
 
@@ -158,6 +159,12 @@ Installation instructions:
  * make
 
 Plugin instructions TBD
+
+### fsgrid
+Download from https://github.com/fmihpc/fsgrid.
+
+This is the mesh library for cartesian domain decomposition of the fieldsolver.
+It is a header-only library, and the only thing required for vlasiator is that the fsgrid.hpp file is available in its include path.
 
 ### papi
 Download from http://icl.cs.utk.edu/papi/
