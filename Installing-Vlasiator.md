@@ -61,8 +61,7 @@ To make vlasiator and then the [[tools|Vlasiator-(CXX)-tools]].
 
 ### DCCRG
 
-DCCRG is a pure header library so one just needs to fetch it and make sure it is included (see Makefile.your-arch).
-
+DCCRG is a pure header library so one needs to fetch it and make sure it is included (see Makefile.your-arch).
 ```
 git clone git@github.com:fmihpc/dccrg.git
 ```
@@ -72,6 +71,11 @@ https://github.com/fmihpc/dccrg.git
 ```
 DCCRG needs a few libraries, the instructions for installing them are on this page. Further instructions can also be found in dccrg wiki: https://github.com/fmihpc/dccrg/wiki
 
+Currently Vlasiator uses the DCCRG version `01482cfba8`, so run
+```
+git checkout 01482cfba8
+```
+in the cloned directory.
 
 ### Boost
 
