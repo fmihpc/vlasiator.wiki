@@ -66,6 +66,10 @@ DCCRG is a pure header library so one just needs to fetch it and make sure it is
 ```
 git clone git@github.com:fmihpc/dccrg.git
 ```
+If the ssh clone fails, use the https protocol.
+```
+https://github.com/fmihpc/dccrg.git
+```
 DCCRG needs a few libraries, the instructions for installing them are on this page. Further instructions can also be found in dccrg wiki: https://github.com/fmihpc/dccrg/wiki
 
 
