@@ -149,6 +149,13 @@ Download Vectorclass library from: http://www.agner.org/optimize/
 
 We use this to vectorize Vlasov propagation with SSE2/AVX. It is a header library so the header files only need to be placed in a include folder.
 
+Additionally, `vector3d.h` needs to be copied from a now separate repo:
+```
+git clone git@github.com:vectorclass/add-on.git
+cp add-on/vector3d/vector3d.h <PATH TO VECTORCLASS>
+```
+into the directory where the remaining vector class headers are lying.
+
 ### phiprof
 Download version 2.0 from: https://github.com/fmihpc/phiprof/releases 
 
