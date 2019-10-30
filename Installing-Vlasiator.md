@@ -146,6 +146,7 @@ You can follow the installation instructions on DCCRG's wiki.(https://github.com
 
 ### Vectorclass
 Download Vectorclass library from: http://www.agner.org/optimize/
+Watch out: version 2 of this library uses advanced metaprogramming tricks that do not seem to sit well with compilers in common HPC environments. For the time being, it is recommended to use version 1 from here: https://github.com/vectorclass/version1
 
 We use this to vectorize Vlasov propagation with SSE2/AVX. It is a header library so the header files only need to be placed in a include folder.
 
