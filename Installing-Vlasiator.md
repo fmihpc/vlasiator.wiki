@@ -52,10 +52,13 @@ The one can simply
 ```
 make clean
 make -j 12
+```
+to make vlasiator, or
+```
 make clean 
 make -j 12 tools
 ```
-To make vlasiator and then the [[tools|Vlasiator-(CXX)-tools]].
+to make the [[tools|Vlasiator-(CXX)-tools]].
 
 ## Detailed installation instructions for Libraries
 
