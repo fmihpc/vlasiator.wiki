@@ -11,6 +11,7 @@ IMPORTANT: Place your executable in /proj/username/ or a subdirectory. Alternati
 When the job has started, check the slurm output. If you see an error message about not being able to allocate disk space (0B available), cancel the job (scancel JOBID) and re-submit.
 
 ## Method 1 (mpirun)
+
 here is an example job script
     #!/bin/bash                                                                                                                           
     #SBATCH --time=0-00:10:00                                                                                                             
