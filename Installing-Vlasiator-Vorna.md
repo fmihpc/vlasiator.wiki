@@ -12,12 +12,12 @@ When the job has started, check the slurm output. If you see an error message ab
 
 ## Method 1 (mpirun)
 here is an example job script
-`
+``
 #!/bin/bash                                                                                                                           
 #SBATCH --time=0-00:10:00                                                                                                             
 #SBATCH --job-name=Vlas_jobname                                                                                                     
 #SBATCH --partition=test                                                                                                              
-## test short medium long   20min 1d 3d 7d                                                                                                             
+##test short medium long   20min 1d 3d 7d                                                                                                             
 #SBATCH --exclusive                                                                                                                   
 #SBATCH --nodes=1                                                                                                                     
 #SBATCH -c 8                  # CPU cores per task                                                                                    
