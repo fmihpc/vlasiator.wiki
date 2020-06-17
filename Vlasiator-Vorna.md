@@ -9,9 +9,14 @@ Vlasiator requires the following module environment:
 It is suggested to place these commands in your `~/.bashrc` file and job scripts.
 
 # Running Vlasiator jobs on Vorna
-IMPORTANT: Place your executable in `/proj/username/` or a subdirectory of that. Alternatively, you can create a STRIPE=1 directory, but proj is a better place for the binary. Run your jobs in `/wrk/user/username/`, not in proj.
 
-When the job has started, check the slurm output. If you see an error message about not being able to allocate disk space (0B available), cancel the job (scancel JOBID) and re-submit.
+IMPORTANT: Place your executables/binaries in `$PROJ` (`/proj/username/`) or a subdirectory of that. Some applications SEGFAULT if binary is striped over multiple OST's. Alternatively, you can create a stripe=1 directory:
+
+     mkdir $WRKDIR/bindir
+     lfs setstripe -c 1 $WRKDIR/bindir
+
+However, `$PROJ` is a better place for the binary. Run your jobs in `$WRKDIR` (`/wrk/user/username/`), not in `$PROJ`.
+When the job has started, check the slurm output. If you see an error message about not being able to allocate disk space (0B available), cancel the job (`scancel JOBID`) and re-submit.
 
 ## Method 1 (mpirun)
 
