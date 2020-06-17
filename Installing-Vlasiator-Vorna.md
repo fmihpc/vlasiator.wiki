@@ -6,8 +6,53 @@ Vlasiator requires the following module environment:
 * export VLASIATOR_ARCH="vorna_gcc"
 
 # Running Vlasiator jobs on Vorna
+IMPORTANT: Place your executable in /proj/username/ or a subdirectory. Alternatively, you can create a STRIPE=1 directory, but proj is a better place for the binary. Run your jobs in /wrk/user/username/, not in proj.
 
+When the job has started, check the slurm output. If you see an error message about not being able to allocate disk space (0B available), cancel the job (scancel JOBID) and re-submit.
 
+## Method 1 (mpirun)
+here is an example job script
+`
+#!/bin/bash                                                                                                                           
+#SBATCH --time=0-00:10:00                                                                                                             
+#SBATCH --job-name=Vlas_jobname                                                                                                     
+#SBATCH --partition=test                                                                                                              
+## test short medium long   20min 1d 3d 7d                                                                                                             
+#SBATCH --exclusive                                                                                                                   
+#SBATCH --nodes=1                                                                                                                     
+#SBATCH -c 8                  # CPU cores per task                                                                                    
+#SBATCH -n 4                  # number of tasks (4xnodes)                                                                             
+#SBATCH --mem=52G             # memory per node                                                                                                   
+
+# threads per job (equal to -c )                                                                                                      
+t=8
+
+module load GCCcore/8.3.0
+module load OpenMPI
+module load Eigen
+executable="/proj/username/vlasiator"
+configfile="./Magnetosphere_small.cfg"
+umask 007
+cd $SLURM_SUBMIT_DIR
+
+#--------------------------------------------------------------------                                                                 
+#---------------------DO NOT TOUCH-----------------------------------                                                                 
+nodes=$SLURM_NNODES
+#Vorna has 2 x 8 cores                                                                                                                
+cores_per_node=16
+# Hyperthreading                                                                                                                      
+ht=2
+#Change PBS parameters above + the ones here                                                                                          
+total_units=$(echo $nodes $cores_per_node $ht | gawk '{print $1*$2*$3}')
+units_per_node=$(echo $cores_per_node $ht | gawk '{print $1*$2}')
+tasks=$(echo $total_units $t  | gawk '{print $1/$2}')
+tasks_per_node=$(echo $units_per_node $t  | gawk '{print $1/$2}')
+export OMP_NUM_THREADS=$t
+
+mpirun -n 1 $executable --version
+mpirun -n $tasks $executable --run_config=$configfile
+`
+## Method 2 (srun) (under construction)
 
 # Background on building libraries on Vorna
 Zoltan and Boost need to be built for GCC. For other required libraries, follow the standard Vlasiator install instructions. This buildinghas already been done and users should be able to directly use the libraries found in /proj/groups/spacephysics. These instructions are in case they need to be rebuilt for some reason.
