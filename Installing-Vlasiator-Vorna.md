@@ -61,12 +61,12 @@ mpirun -n $tasks $executable --run_config=$configfile
 Zoltan and Boost need to be built for GCC. For other required libraries, follow the standard Vlasiator install instructions. This buildinghas already been done and users should be able to directly use the libraries found in /proj/groups/spacephysics. These instructions are in case they need to be rebuilt for some reason.
 
 First download and unpack the source code
-`
-wget http://www.cs.sandia.gov/~kddevin/Zoltan_Distributions/zoltan_distrib_v3.83.tar.gz
-wget http://freefr.dl.sourceforge.net/project/boost/boost/1.69.0/boost_1_69_0.tar.bz2
-tar xvf zoltan_distrib_v3.83.tar.gz 2> /dev/null
-tar xvf boost_1_69_0.tar.bz2
-`
+
+     wget http://www.cs.sandia.gov/~kddevin/Zoltan_Distributions/zoltan_distrib_v3.83.tar.gz
+     wget http://freefr.dl.sourceforge.net/project/boost/boost/1.69.0/boost_1_69_0.tar.bz2
+     tar xvf zoltan_distrib_v3.83.tar.gz 2> /dev/null
+     tar xvf boost_1_69_0.tar.bz2
+
 ## Zoltan
 Make and install
 `
