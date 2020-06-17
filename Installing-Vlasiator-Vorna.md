@@ -74,7 +74,7 @@ Apparently one needs to ensure compilation against OpenMPI2 or at least activati
      export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
 
 # Background on building libraries on Vorna
-Zoltan and Boost need to be built for GCC. For other required libraries, follow the standard Vlasiator install instructions. This buildinghas already been done and users should be able to directly use the libraries found in /proj/groups/spacephysics. These instructions are in case they need to be rebuilt for some reason.
+Zoltan and Boost need to be built for GCC. For other required libraries, follow the standard Vlasiator install instructions. This building has already been done and users should be able to directly use the libraries found in `/proj/groups/spacephysics`. These instructions are in case they need to be rebuilt for some reason.
 
 First download and unpack the source code
 
