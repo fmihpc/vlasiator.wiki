@@ -70,7 +70,7 @@ This was tested with the following module environment active
       10) OpenMPI/4.0.1-GCC-8.3.0-2.32
       11) Eigen/3.3.4
 
-## Method 2 (srun) (under construction)
+## Method 2 (srun)
 
 Running with srun requires replacing the final two lines of the mpirun job script with the following:
 
