@@ -8,7 +8,7 @@ These steps should be taken:
 Here are some general steps. More machine-specific details may be detailed on one of the following pages:
 
 * [Cray XC40/30 (Voima, Sisu, Hornet)](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator----Cray-XC40-30)
-* [Vorna](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator-Vorna)
+* [Vorna](https://github.com/fmihpc/vlasiator/wiki/Vlasiator-Vorna)
 ### 1. Install libraries
 
 Vlasiator needs a number of libraries:
