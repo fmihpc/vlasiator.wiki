@@ -67,31 +67,30 @@ First download and unpack the source code
 
 ## Zoltan
 Make and install
-`
-mkdir zoltan-build
-cd zoltan-build
-../Zoltan_v3.83/configure --prefix=/proj/group/spacephysics/libraries/gcc/8.3.0/zoltan/ --enable-mpi --with-mpi-compilers --with-gnumake --with-id-type=ullong
-make -j 8
-make install
-`
+
+     mkdir zoltan-build
+     cd zoltan-build
+     ../Zoltan_v3.83/configure --prefix=/proj/group/spacephysics/libraries/gcc/8.3.0/zoltan/ --enable-mpi --with-mpi-compilers --with-gnumake --with-id-type=ullong
+     make -j 8
+     make install
+
 Clean up
-`
-cd ..
-rm -rf zoltan-build Zoltan_v3.83
-`
+
+     cd ..
+     rm -rf zoltan-build Zoltan_v3.83
+
 
 ## Boost
 Make and install
-`
-cd boost_1_69_0
-./bootstrap.sh
-echo "using gcc : 8.3.0 : mpicxx ;" >> ./tools/build/src/user-config.jam
-echo "using mpi : mpicxx ;" >> ./tools/build/src/user-config.jam
-./b2 -j 8
-./b2 --prefix=/proj/group/spacephysics/libraries/gcc/8.3.0/boost/ install
-`
+
+     cd boost_1_69_0
+     ./bootstrap.sh
+     echo "using gcc : 8.3.0 : mpicxx ;" >> ./tools/build/src/user-config.jam
+     echo "using mpi : mpicxx ;" >> ./tools/build/src/user-config.jam
+     ./b2 -j 8
+     ./b2 --prefix=/proj/group/spacephysics/libraries/gcc/8.3.0/boost/ install
+
 Clean up
-`
-cd ..
-rm -rf boost_1_69_0
-`
+
+     cd ..
+     rm -rf boost_1_69_0
