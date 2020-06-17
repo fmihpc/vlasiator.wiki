@@ -14,46 +14,44 @@ When the job has started, check the slurm output. If you see an error message ab
 
 here is an example job script
 
-`
-    #!/bin/bash                                                                                                                           
-    #SBATCH --time=0-00:10:00                                                                                                             
-    #SBATCH --job-name=Vlas_jobname                                                                                                     
-    #SBATCH --partition=test                                                                                                              
-    ##test short medium long   20min 1d 3d 7d                                                                                                             
-#SBATCH --exclusive                                                                                                                   
-#SBATCH --nodes=1                                                                                                                     
-#SBATCH -c 8                  # CPU cores per task                                                                                    
-#SBATCH -n 4                  # number of tasks (4xnodes)                                                                             
-#SBATCH --mem=52G             # memory per node                                                                                                   
-
-##threads per job (equal to -c )                                                                                                      
-t=8
-
-module load GCCcore/8.3.0
-module load OpenMPI
-module load Eigen
-executable="/proj/username/vlasiator"
-configfile="./Magnetosphere_small.cfg"
-umask 007
-cd $SLURM_SUBMIT_DIR
-
-#--------------------------------------------------------------------                                                                 
-#---------------------DO NOT TOUCH-----------------------------------                                                                 
-nodes=$SLURM_NNODES
-#Vorna has 2 x 8 cores                                                                                                                
-cores_per_node=16
-#Hyperthreading                                                                                                                      
-ht=2
-#Change PBS parameters above + the ones here                                                                                          
-total_units=$(echo $nodes $cores_per_node $ht | gawk '{print $1*$2*$3}')
-units_per_node=$(echo $cores_per_node $ht | gawk '{print $1*$2}')
-tasks=$(echo $total_units $t  | gawk '{print $1/$2}')
-tasks_per_node=$(echo $units_per_node $t  | gawk '{print $1/$2}')
-export OMP_NUM_THREADS=$t
-
-mpirun -n 1 $executable --version
-mpirun -n $tasks $executable --run_config=$configfile
-`
+     #!/bin/bash                                                                                                                           
+     #SBATCH --time=0-00:10:00                                                                                                             
+     #SBATCH --job-name=Vlas_jobname                                                                                                     
+     #SBATCH --partition=test                                                                                                              
+     ##test short medium long   20min 1d 3d 7d                                                                                                             
+     #SBATCH --exclusive                                                                                                                   
+     #SBATCH --nodes=1                                                                                                                     
+     #SBATCH -c 8                  # CPU cores per task                                                                                    
+     #SBATCH -n 4                  # number of tasks (4xnodes)                                                                             
+     #SBATCH --mem=52G             # memory per node                                                                                                   
+     
+     ##threads per job (equal to -c )                                                                                                      
+     t=8
+     
+     module load GCCcore/8.3.0
+     module load OpenMPI
+     module load Eigen
+     executable="/proj/username/vlasiator"
+     configfile="./Magnetosphere_small.cfg"
+     umask 007
+     cd $SLURM_SUBMIT_DIR
+     
+     #--------------------------------------------------------------------                                                                 
+     #---------------------DO NOT TOUCH-----------------------------------                                                                 
+     nodes=$SLURM_NNODES
+     #Vorna has 2 x 8 cores                                                                                                                
+     cores_per_node=16
+     #Hyperthreading                                                                                                                      
+     ht=2
+     #Change PBS parameters above + the ones here                                                                                          
+     total_units=$(echo $nodes $cores_per_node $ht | gawk '{print $1*$2*$3}')
+     units_per_node=$(echo $cores_per_node $ht | gawk '{print $1*$2}')
+     tasks=$(echo $total_units $t  | gawk '{print $1/$2}')
+     tasks_per_node=$(echo $units_per_node $t  | gawk '{print $1/$2}')
+     export OMP_NUM_THREADS=$t
+     
+     mpirun -n 1 $executable --version
+     mpirun -n $tasks $executable --run_config=$configfile
 
 ## Method 2 (srun) (under construction)
 
