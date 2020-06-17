@@ -75,6 +75,8 @@ This was tested with the following module environment active
       10) OpenMPI/4.0.1-GCC-8.3.0-2.32
       11) Eigen/3.3.4
 
+Running with mpirun also works from the command line directly.
+
 ## Method 2 (srun)
 
 Running with srun requires replacing the final two lines of the mpirun job script with the following:
@@ -82,6 +84,8 @@ Running with srun requires replacing the final two lines of the mpirun job scrip
      export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
      srun --mpi=pmix -n 1 -N 1 $executable --version
      srun --mpi=pmix -n $tasks -N $nodes $executable --run_config=$configfile
+
+Currently trying to run from the command line with srun results in errors.
 
 # Background on building libraries on Vorna
 Zoltan and Boost need to be built for GCC. For other required libraries, follow the standard Vlasiator install instructions. This building has already been done and users should be able to directly use the libraries found in `/proj/groups/spacephysics`. These instructions are in case they need to be rebuilt for some reason.
