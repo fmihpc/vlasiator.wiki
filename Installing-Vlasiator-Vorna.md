@@ -24,7 +24,7 @@ here is an example job script
 #SBATCH -n 4                  # number of tasks (4xnodes)                                                                             
 #SBATCH --mem=52G             # memory per node                                                                                                   
 
-# threads per job (equal to -c )                                                                                                      
+##threads per job (equal to -c )                                                                                                      
 t=8
 
 module load GCCcore/8.3.0
@@ -40,7 +40,7 @@ cd $SLURM_SUBMIT_DIR
 nodes=$SLURM_NNODES
 #Vorna has 2 x 8 cores                                                                                                                
 cores_per_node=16
-# Hyperthreading                                                                                                                      
+#Hyperthreading                                                                                                                      
 ht=2
 #Change PBS parameters above + the ones here                                                                                          
 total_units=$(echo $nodes $cores_per_node $ht | gawk '{print $1*$2*$3}')
@@ -52,6 +52,7 @@ export OMP_NUM_THREADS=$t
 mpirun -n 1 $executable --version
 mpirun -n $tasks $executable --run_config=$configfile
 `
+
 ## Method 2 (srun) (under construction)
 
 # Background on building libraries on Vorna
