@@ -54,6 +54,7 @@ here is an example job script
      mpirun -n $tasks $executable --run_config=$configfile
 
 This was tested with the following module environment active
+
        1) GCCcore/8.3.0
        2) zlib/1.2.11-GCCcore-8.3.0
        3) binutils/2.32-GCCcore-8.3.0
