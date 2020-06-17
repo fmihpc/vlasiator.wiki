@@ -53,6 +53,19 @@ here is an example job script
      mpirun -n 1 $executable --version
      mpirun -n $tasks $executable --run_config=$configfile
 
+This was tested with the following module environment active
+       1) GCCcore/8.3.0
+       2) zlib/1.2.11-GCCcore-8.3.0
+       3) binutils/2.32-GCCcore-8.3.0
+       4) GCC/8.3.0-2.32
+       5) numactl/2.0.12-GCCcore-8.3.0
+       6) XZ/5.2.4-GCCcore-8.3.0
+       7) libxml2/2.9.9-GCCcore-8.3.0
+       8) libpciaccess/0.14-GCCcore-8.3.0
+       9) hwloc/2.0.3-GCCcore-8.3.0
+      10) OpenMPI/4.0.1-GCC-8.3.0-2.32
+      11) Eigen/3.3.4
+
 ## Method 2 (srun) (under construction)
 
 # Background on building libraries on Vorna
