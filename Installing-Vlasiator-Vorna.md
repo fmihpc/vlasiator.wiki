@@ -6,6 +6,8 @@ Vlasiator requires the following module environment:
      module load Eigen
      export VLASIATOR_ARCH="vorna_gcc"
 
+It is suggested to place these commands in your `~/.bashrc` file and job scripts.
+
 # Running Vlasiator jobs on Vorna
 IMPORTANT: Place your executable in `/proj/username/` or a subdirectory of that. Alternatively, you can create a STRIPE=1 directory, but proj is a better place for the binary. Run your jobs in `/wrk/user/username/`, not in proj.
 
