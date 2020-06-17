@@ -1,12 +1,12 @@
 # Installing Vlasiator on Vorna
 Vlasiator requires the following module environment:
-* module load GCCcore/8.3.0
-* module load OpenMPI
-* module load Eigen
-* export VLASIATOR_ARCH="vorna_gcc"
+     module load GCCcore/8.3.0
+     module load OpenMPI
+     module load Eigen
+     export VLASIATOR_ARCH="vorna_gcc"
 
 # Running Vlasiator jobs on Vorna
-IMPORTANT: Place your executable in /proj/username/ or a subdirectory. Alternatively, you can create a STRIPE=1 directory, but proj is a better place for the binary. Run your jobs in /wrk/user/username/, not in proj.
+IMPORTANT: Place your executable in `/proj/username/` or a subdirectory of that. Alternatively, you can create a STRIPE=1 directory, but proj is a better place for the binary. Run your jobs in `/wrk/user/username/`, not in proj.
 
 When the job has started, check the slurm output. If you see an error message about not being able to allocate disk space (0B available), cancel the job (scancel JOBID) and re-submit.
 
