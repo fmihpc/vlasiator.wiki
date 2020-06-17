@@ -1,4 +1,4 @@
-# Installing Vlasiator on Vorna
+# Vlasiator on Vorna
 Vlasiator requires the following module environment:
 
      module load GCCcore/8.3.0
