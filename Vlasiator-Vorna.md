@@ -33,8 +33,8 @@ here is an example job script
      #SBATCH -n 4                  # number of tasks (4xnodes)                                                                             
      #SBATCH --mem=52G             # memory per node                                                                                                   
      
-     ##threads per job (equal to -c )                                                                                                      
-     t=8
+     #Vorna has 2 x 8 cores                                                                                                                
+     cores_per_node=16
      
      module load GCCcore/8.3.0
      module load OpenMPI
@@ -47,8 +47,8 @@ here is an example job script
      #--------------------------------------------------------------------                                                                 
      #---------------------DO NOT TOUCH-----------------------------------                                                                 
      nodes=$SLURM_NNODES
-     #Vorna has 2 x 8 cores                                                                                                                
-     cores_per_node=16
+     ##threads per job (equal to -c == SLURM_CPUS_PER_TASK)                                                                                                      
+     t=$SLURM_CPUS_PER_TASK
      #Hyperthreading                                                                                                                      
      ht=2
      #Change PBS parameters above + the ones here                                                                                          
