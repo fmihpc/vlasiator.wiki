@@ -57,6 +57,7 @@ here is an example job script
      tasks=$(echo $total_units $t  | gawk '{print $1/$2}')
      tasks_per_node=$(echo $units_per_node $t  | gawk '{print $1/$2}')
      export OMP_NUM_THREADS=$t
+     export OMPI_MCA_btl_openib_allow_ib=1
      
      mpirun -n 1 $executable --version
      mpirun -n $tasks $executable --run_config=$configfile
