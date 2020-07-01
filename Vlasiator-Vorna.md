@@ -6,7 +6,7 @@ Vlasiator requires the following module environment:
      module load Eigen
      export VLASIATOR_ARCH="vorna_gcc"
 
-It is suggested to place these commands in your `~/.bashrc` file and job scripts.
+It is suggested to place these commands in your `~/.bashrc` file and job scripts. The intel makefile on Vorna is not recommended and can cause all sorts of problems.
 
 # Running Vlasiator jobs on Vorna
 
@@ -16,9 +16,9 @@ IMPORTANT: Place your executables/binaries in `$PROJ` (`/proj/username/`) or a s
      lfs setstripe -c 1 $WRKDIR/bindir
 
 However, `$PROJ` is a better place for the binary. Run your jobs in `$WRKDIR` (`/wrk/user/username/`), not in `$PROJ`.
-When the job has started, check the slurm output. If you see an error message about not being able to allocate disk space (0B available), cancel the job (`scancel JOBID`) and re-submit.
+When the job has started, check the slurm output. If you see an error message about not being able to allocate disk space (0B available), cancel the job (`scancel JOBID`) and re-submit. a `wait` command was added to the jobscript to attempt to mitigate this LUSTRE quota reporting error.
 
-## Method 1 (mpirun)
+## Method 1 (srun) (recommended)
 
 here is an example job script
 
@@ -43,6 +43,7 @@ here is an example job script
      configfile="./Magnetosphere_small.cfg"
      umask 007
      cd $SLURM_SUBMIT_DIR
+     wait
      
      #--------------------------------------------------------------------                                                                 
      #---------------------DO NOT TOUCH-----------------------------------                                                                 
@@ -58,11 +59,12 @@ here is an example job script
      tasks_per_node=$(echo $units_per_node $t  | gawk '{print $1/$2}')
      export OMP_NUM_THREADS=$t
      export OMPI_MCA_btl_openib_allow_ib=1
-     
-     mpirun -n 1 $executable --version
-     mpirun -n $tasks $executable --run_config=$configfile
+     export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
 
-This was tested with the following module environment active
+     srun --mpi=pmix -n 1 -N 1 $executable --version
+     srun --mpi=pmix -n $tasks -N $nodes $executable --run_config=$configfile
+
+This was tested with the following module environment active. You may get information about module switches as compute nodes may have a slightly different module environment.
 
        1) GCCcore/8.3.0
        2) zlib/1.2.11-GCCcore-8.3.0
@@ -76,17 +78,14 @@ This was tested with the following module environment active
       10) OpenMPI/4.0.1-GCC-8.3.0-2.32
       11) Eigen/3.3.4
 
-Running with mpirun also works from the command line directly.
+Currently trying to run from the command line with srun results in errors. For running from the command line, try mpirun.
 
-## Method 2 (srun)
+## Method 2 (mpirun)
 
-Running with srun requires replacing the final two lines of the mpirun job script with the following:
-
-     export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
-     srun --mpi=pmix -n 1 -N 1 $executable --version
-     srun --mpi=pmix -n $tasks -N $nodes $executable --run_config=$configfile
-
-Currently trying to run from the command line with srun results in errors.
+Running with mpirun requires replacing the final two lines of the srun job script with the following:
+     
+     mpirun -n 1 $executable --version
+     mpirun -n $tasks $executable --run_config=$configfile
 
 # Background on building libraries on Vorna
 Zoltan and Boost need to be built for GCC. For other required libraries, follow the standard Vlasiator install instructions. This building has already been done and users should be able to directly use the libraries found in `/proj/groups/spacephysics`. These instructions are in case they need to be rebuilt for some reason.
