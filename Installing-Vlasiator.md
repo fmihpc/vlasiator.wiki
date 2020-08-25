@@ -220,8 +220,8 @@ make install
 Download latest version from http://eigen.tuxfamily.org/index.php?title=Main_Page. One does not need to compile anything, it is enough to copy the Eigen sub-folder. Replace in the following instructions the version and paths:
 ```
 wget https://gitlab.com/libeigen/eigen/-/archive/3.2.8/eigen-3.2.8.tar.bz2
-tar -xvf 3.2.8.tar.bz2
-cp -r eigen-eigen-07105f7124f9/Eigen $HOME/libraries/eigen
+tar -xvf eigen-3.2.8.tar.bz2
+cp -r eigen-3.2.8/Eigen $HOME/libraries/eigen
 ```
 
 ### Silo
