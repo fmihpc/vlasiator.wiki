@@ -219,7 +219,7 @@ make install
 ### Eigen
 Download latest version from http://eigen.tuxfamily.org/index.php?title=Main_Page. One does not need to compile anything, it is enough to copy the Eigen sub-folder. Replace in the following instructions the version and paths:
 ```
-wget http://bitbucket.org/eigen/eigen/get/3.2.8.tar.bz2
+wget https://gitlab.com/libeigen/eigen/-/archive/3.2.8/eigen-3.2.8.tar.bz2
 tar -xvf 3.2.8.tar.bz2
 cp -r eigen-eigen-07105f7124f9/Eigen $HOME/libraries/eigen
 ```
