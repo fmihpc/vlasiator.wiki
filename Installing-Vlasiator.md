@@ -143,6 +143,7 @@ export CXXFLAGS="-std=c++0x"
 make -j 8
 make install
 ```
+Note (Puhti and later): the `sed` and `export`s might not be needed. Make sure to `unset` the flags or it might mess up the compilation of other libraries down the list.
 
 #### Others
 You can follow the installation instructions on DCCRG's wiki.(https://github.com/fmihpc/dccrg/wiki/Install).
