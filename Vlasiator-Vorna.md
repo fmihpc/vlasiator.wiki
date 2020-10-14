@@ -8,6 +8,8 @@ Vlasiator requires the following module environment:
 
 It is suggested to place these commands in your `~/.bashrc` file and job scripts. The intel makefile on Vorna is not recommended and can cause all sorts of problems.
 
+NOTE: Do not load other modules like Python on top of this or your loaded module system can change due to dependcies!
+
 # Running Vlasiator jobs on Vorna
 
 IMPORTANT: Place your executables/binaries in `$PROJ` (`/proj/username/`) or a subdirectory of that. Some applications SEGFAULT if binary is striped over multiple OST's. Alternatively, you can create a stripe=1 directory:
