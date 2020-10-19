@@ -105,8 +105,21 @@ INC_BOOST = -L$(CRAY_TRILINOS_PREFIX_DIR)/lib -lboost_program_options
 
 #### Other platforms
 
-On other platforms you can follow the instructions on DCCRG's wiki.(https://github.com/fmihpc/dccrg/wiki/Install). Boost is mostly a header library, so we only need to compile the program options module. 
+On other platforms you can follow the instructions on DCCRG's wiki.(https://github.com/fmihpc/dccrg/wiki/Install). Boost is mostly a header library, so we only need to compile the program options module.
 
+Summary:
+```
+wget http://freefr.dl.sourceforge.net/project/boost/boost/1.72.0/boost_1_72_0.tar.bz2
+tar xf boost_1_72_0.tar.bz2
+cd boost_1_72_0
+./bootstrap.sh --with-libraries=program_options
+echo "using mpi ;" >> ./tools/build/src/user-config.jam
+./b2
+./b2 --prefix=<path> install
+cd ..
+rm -r boost_1_72_0
+```
+Note that it detects `gcc` (too) efficiently at least on Mahti, so you might need to add `--with-toolset=intel-linux` to the `bootstrap` command.
 
 
 
