@@ -175,7 +175,7 @@ cp add-on/vector3d/vector3d.h <PATH TO VECTORCLASS>
 into the directory where the remaining vector class headers are lying.
 
 ### phiprof
-Download version 2.0 from: https://github.com/fmihpc/phiprof/releases 
+Clone the latest version from: https://github.com/fmihpc/phiprof/ 
 
 Used for runtime performance tracking.
 
