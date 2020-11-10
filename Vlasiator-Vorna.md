@@ -109,7 +109,7 @@ Zoltan and Boost need to be built for GCC. For other required libraries, follow 
 
 First download and unpack the source code
 
-     wget http://www.cs.sandia.gov/~kddevin/Zoltan_Distributions/zoltan_distrib_v3.83.tar.gz
+     wget http://cs.sandia.gov/Zoltan/Zoltan_Distributions/zoltan_distrib_v3.83.tar.gz
      wget http://freefr.dl.sourceforge.net/project/boost/boost/1.69.0/boost_1_69_0.tar.bz2
      tar xvf zoltan_distrib_v3.83.tar.gz 2> /dev/null
      tar xvf boost_1_69_0.tar.bz2
