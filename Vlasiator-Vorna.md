@@ -11,7 +11,7 @@ Host vorna
    User <universityUsername>
 ```
 
-Remember to use ```ssh-copy-id <user>@<host>``` to copy your ssh-key to a target machine, enabling passwordless logins.
+Remember to use ```ssh-copy-id <user>@<host>``` to copy your ssh-key to a target machine, enabling passwordless logins. The ProxyJump is the easiest way to pass through one or more jump hosts, but for a fully passwordless login, ssh-key needs to be copied for each proxy host. 
 
 ## Building Vlasiator
 Vlasiator requires the following module environment:
