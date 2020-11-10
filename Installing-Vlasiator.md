@@ -204,6 +204,7 @@ If you want/have to build yourself:
 - Run `make` to build and install, `make -j 4` makes it faster but it won't work well with a lot more than 4.
 
 Note: As of Nov. 2020 it will complain about a VTK API function. You can checkout the version from https://github.com/fmihpc/vlsv/pull/41  until this is merged, or you can comment out the offending lines when building.
+- NB for the pending update version, CXXFLAGS in vlsv.xml are also updated with -DNEW_VTK_API replaced with -DVTK_API=81 (corresponds to VTK API for Mahti VisIt, 3.1). For fresh VisIt versions, the included flag should be good.
 
 ### fsgrid
 Download from https://github.com/fmihpc/fsgrid.
