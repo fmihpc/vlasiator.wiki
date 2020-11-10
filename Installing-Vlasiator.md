@@ -191,7 +191,19 @@ Installation instructions:
  * Change ARCH at the top of the Makefile to you new Makefile.ARCH
  * make
 
-Plugin instructions TBD
+### VLSV plugin for VisIt
+- Install VisIt or use a pre-installed version for the machine you target.
+- Ask around if someone has the plugin compiled already on that machine. If yes, copy their `$HOME/.visit/<version>/<arch>/plugins/databases/*Vlsv*` into the same path in your home directory.
+
+If you want/have to build yourself:
+- Build VLSV as above first.
+- Then `cd visit-plugin`.
+- Edit `vlsv.xml` so that it points to your vlsv directory where you just built vlsv. Also remove the line `-lmpi`. You can use `xmledit` for that, which you can find in the visit installation directory in the `bin` for the version and architecture you are using, e.g. $HOME/visit/3.0.2/linux-x86_64/bin/`.
+- Locate `xml2cmake` in the same location, and run that `xml2cmake -clobber vlsv.xml`.
+- Run `cmake CMakeLists.txt`.
+- Run `make` to build and install, `make -j 4` makes it faster but it won't work well with a lot more than 4.
+
+Note: As of Nov. 2020 it will complain about a VTK API function. You can checkout the version from https://github.com/fmihpc/vlsv/pull/41  until this is merged, or you can comment out the offending lines when building.
 
 ### fsgrid
 Download from https://github.com/fmihpc/fsgrid.
