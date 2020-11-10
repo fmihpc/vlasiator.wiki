@@ -1,4 +1,17 @@
 # Vlasiator on Vorna
+
+## Logging in from outside the university network.
+
+The login host, `turso.cs.helsinki.fi`, is only available inside the university network. To access it from the outside, you need to go via a jump host. To make matters easy, you can add a block like this to your `~/.ssh/config` (create the file if it does not exist yet):
+
+   Host vorna
+      ProxyJump login.physics.helsinki.fi
+      Hostname turso.cs.helsinki.fi
+      User <universityUsername>
+
+Remember to use ```ssh-copy-id <user>@<host>``` to copy your ssh-key to a target machine, enabling passwordless logins.
+
+## Building Vlasiator
 Vlasiator requires the following module environment:
 
      module load GCCcore/8.3.0
