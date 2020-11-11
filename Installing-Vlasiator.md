@@ -244,12 +244,14 @@ make install
 ```
 
 ### Eigen
-Download latest version from http://eigen.tuxfamily.org/index.php?title=Main_Page. One does not need to compile anything, it is enough to copy the Eigen sub-folder. Replace in the following instructions the version and paths:
+Download from http://eigen.tuxfamily.org/index.php?title=Main_Page. One does not need to compile anything, it is enough to copy the Eigen sub-folder. Replace in the following instructions the version and paths:
 ```
 wget https://gitlab.com/libeigen/eigen/-/archive/3.2.8/eigen-3.2.8.tar.bz2
 tar -xvf eigen-3.2.8.tar.bz2
 cp -r eigen-3.2.8/Eigen $HOME/libraries/eigen
 ```
+
+NOTE: Eigen 3.3.8 has an "'eigen_assert_exception' is not a member of 'Eigen'" bug during compilation. Do not use this specific version.
 
 ### Silo
 Fileformat. Used by vlsv2silo to convert vslv files into Silo files that 
