@@ -35,7 +35,7 @@ Additional metadata is often added to the datasets, such as their physical units
 ## Spatial ordering: Vlasov- vs. FSGrid vs. Velocity space variables
 
 Note that the XML tags in the file do not yet give sufficient information to describe the spatial structure of the variable arrays. The construction differs depending on the grid they are linked to (denoted by the ```mesh=``` attribute):
-* Vlasov grid variables, typically marked with a ```vg_``` in their name, are stored as cell parameters in the [DCCRG](https://github.com/fmihpc/dccrg) grid underlying the vlasov solver. As the simulation is dynamically load balanced, their memory order changes unpredictably, so the data must be presumed completely unordered in the file.
+* **Vlasov grid variables**, typically marked with a ```vg_``` in their name, are stored as cell parameters in the [DCCRG](https://github.com/fmihpc/dccrg) grid underlying the vlasov solver. As the simulation is dynamically load balanced, their memory order changes unpredictably, so the data must be presumed completely unordered in the file.
 
   Fortunately, the ```CellID``` variable gets written into the file first, which contains the flattened spatial index of the given simulation cells in the same order as all further Vlasov grid variables. In the simplest, non mesh-refined version, the CellID is defined as
 ```
@@ -49,6 +49,7 @@ b = b[numpy.argsort(c)]
 b.reshape(f.get_spatial_mesh_size())
 ```
 
-* FSGrid variables are stored on the simulations [fieldsolver grid](https://github.com/fmihpc/fsgrid)...
+* **FSGrid variables** are stored on the simulations [fieldsolver grid](https://github.com/fmihpc/fsgrid), which is partitioned quite differently for performance reasons. The spatial domain is subdivided into equally sized rectangular domains, which are written for each compute rank in parallel. If written from a simulation with a single MPI rank, the resulting array is directly ordered in spatial order, as by the cellID definition above.
+  For simulations on multiple ranks, every rank writes its data in this structure, end-to-end. The ```num_writing_ranks``` argument in the XML tag allows the spatial partition to be reconstructed on load time. Code that does this reconstuction is available [here (C++ version)](https://github.com/fmihpc/vlasiator/blob/master/ioread.cpp#L813) and [here (python version)](https://github.com/fmihpc/analysator/blob/master/pyVlsv/vlsvreader.py#L909)
 
 # Simulation data reducers
