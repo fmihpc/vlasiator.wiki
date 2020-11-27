@@ -64,5 +64,8 @@ Note that older simulation possibly use slightly different names, as the code is
 | fg_b          | ```fg_b```     | T     | Overall magnetic field (vector) | [Palmroth et al. 2018](https://link.springer.com/article/10.1007%2Fs41115-018-0003-2#Sec28) |
 | fg_b_background | ```fg_backgroundb``` | T | Static background magnetic field (i.e. dipole field in a magnetosphere simulation. Vector.) | [Palmroth et al. 2018](https://link.springer.com/article/10.1007%2Fs41115-018-0003-2#Sec28) |
 | fg_b_perturbed | ```fg_perturbedb``` | T | Fluctuating component of the magnetic field (vector) | [Palmroth et al. 2018](https://link.springer.com/article/10.1007%2Fs41115-018-0003-2#Sec28) |
+| fg_e          | ```fg_e```     | V/m   | Electric field, calculated as ∇ × B (Vector) |        |
 | vg_rhom       | ```vg_rhom```  | kg/m³ | combined mass density of all simulation species |           |
+| fg_rhom       | ```fg_rhom```  | kg/m³ | " | |
 | vg_rhoq       | ```vg_rhoq```  | C/m³  | combined charge density of all simulation species |         |
+| fg_rhoq       | ```fg_rhoq```  | C/m³  | " | |
