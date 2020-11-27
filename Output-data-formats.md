@@ -52,4 +52,13 @@ b.reshape(f.get_spatial_mesh_size())
 * **FSGrid variables** are stored on the simulations [fieldsolver grid](https://github.com/fmihpc/fsgrid), which is partitioned quite differently for performance reasons. The spatial domain is subdivided into equally sized rectangular domains, which are written for each compute rank in parallel. If written from a simulation with a single MPI rank, the resulting array is directly ordered in spatial order, as by the cellID definition above.
   For simulations on multiple ranks, every rank writes its data in this structure, end-to-end. The ```num_writing_ranks``` argument in the XML tag allows the spatial partition to be reconstructed on load time. Code that does this reconstuction is available [here (C++ version)](https://github.com/fmihpc/vlasiator/blob/master/ioread.cpp#L813) and [here (python version)](https://github.com/fmihpc/analysator/blob/master/pyVlsv/vlsvreader.py#L909)
 
+* **Velocity space variables** (at the moment, this is only the phase space density f for every species), follow yet another structure due to the sparse velocity grid structure on which they are stored...
+
 # Simulation data reducers
+
+This is a (hopefully) up-to date list of simulation output options that can be enabled in the config file:
+| Variable name | config option  | unit  | meaning | literature ref |
+| ------------- | -------------- | ----- | ------- | -------------- |
+| CellID        | always written | cells | Spatial ordering of vlasov grid cells |    |
+| vg_rhom       | ```vg_rhom```  | kg/m³ | combined mass density of all simulation species |           |
+| vg_rhoq       | ```vg_rhoq```  | C/m³  | combined charge density of all simulation species |         |
