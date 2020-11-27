@@ -56,9 +56,13 @@ b.reshape(f.get_spatial_mesh_size())
 
 # Simulation data reducers
 
-This is a (hopefully) up-to date list of simulation output options that can be enabled in the config file:
+This is a (hopefully) up-to date list of simulation output options that can be enabled in the config file.
+Note that older simulation possibly use slightly different names, as the code is in constant development.
 | Variable name | config option  | unit  | meaning | literature ref |
 | ------------- | -------------- | ----- | ------- | -------------- |
 | CellID        | always written | cells | Spatial ordering of vlasov grid cells |    |
+| fg_b          | ```fg_b```     | T     | Overall magnetic field (vector) | [Palmroth et al. 2018](https://link.springer.com/article/10.1007%2Fs41115-018-0003-2#Sec28) |
+| fg_b_background | ```fg_backgroundb``` | T | Static background magnetic field (i.e. dipole field in a magnetosphere simulation. Vector.) | [Palmroth et al. 2018](https://link.springer.com/article/10.1007%2Fs41115-018-0003-2#Sec28) |
+| fg_b_perturbed | ```fg_perturbedb``` | T | Fluctuating component of the magnetic field (vector) | [Palmroth et al. 2018](https://link.springer.com/article/10.1007%2Fs41115-018-0003-2#Sec28) |
 | vg_rhom       | ```vg_rhom```  | kg/m³ | combined mass density of all simulation species |           |
 | vg_rhoq       | ```vg_rhoq```  | C/m³  | combined charge density of all simulation species |         |
