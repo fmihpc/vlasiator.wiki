@@ -34,6 +34,21 @@ Additional metadata is often added to the datasets, such as their physical units
 
 ## Spatial ordering: Vlasov- vs. FSGrid vs. Velocity space variables
 
-Note that the XML tags in the file do not yet give sufficient information to describe the spatial structure of the variable arrays.
+Note that the XML tags in the file do not yet give sufficient information to describe the spatial structure of the variable arrays. The construction differs depending on the grid they are linked to (denoted by the ```mesh=``` attribute):
+* Vlasov grid variables, typically marked with a ```vg_``` in their name, are stored as cell parameters in the [DCCRG](https://github.com/fmihpc/dccrg) grid underlying the vlasov solver. As the simulation is dynamically load balanced, their memory order changes unpredictably, so the data must be presumed completely unordered in the file.
+
+  Fortunately, the ```CellID``` variable gets written into the file first, which contains the flattened spatial index of the given simulation cells in the same order as all further Vlasov grid variables. In the simplest, non mesh-refined version, the CellID is defined as
+```
+CellID = x_index + x_size * y_index + x_size * y_size * z_index + 1
+```
+  By reading both the intended target variable and the CellID, the data can thus be brought into flattened spatial order by simply sorting both arrays in the same order. In analysator, this is typically achieved by running
+```python
+c = file.read_variable("CellID")
+b = file.read_variable("rho")
+b = b[numpy.argsort(c)]
+b.reshape(f.get_spatial_mesh_size())
+```
+
+* FSGrid variables are stored on the simulations [fieldsolver grid](https://github.com/fmihpc/fsgrid)...
 
 # Simulation data reducers
