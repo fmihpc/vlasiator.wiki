@@ -69,3 +69,7 @@ Note that older simulation possibly use slightly different names, as the code is
 | fg_rhom       | ```fg_rhom```  | kg/m³ | " | |
 | vg_rhoq       | ```vg_rhoq```  | C/m³  | combined charge density of all simulation species |         |
 | fg_rhoq       | ```fg_rhoq```  | C/m³  | " | |
+| <population>_vg_rho | ```populations_rho``` | 1/m³ | Number density for each simulated particle population | |
+| vg_v          | ```vg_v```     | m/s   | Bulk plasma velocity (velocity of the centre-of-mass frame) | |
+| fg_v          | ```fg_v```     | m/s   | " | |
+| <population>_vg_v | ```populations_v``` | m/s | Per-population bulk velocity | | |  
