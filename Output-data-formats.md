@@ -70,6 +70,14 @@ Note that older simulation possibly use slightly different names, as the code is
 | vg_rhoq       | ```vg_rhoq```  | C/m³  | combined charge density of all simulation species |         |
 | fg_rhoq       | ```fg_rhoq```  | C/m³  | " | |
 | proton_vg_rho | ```populations_rho``` | 1/m³ | Number density for each simulated particle population | |
-| vg_v          | ```vg_v```     | m/s   | Bulk plasma velocity (velocity of the centre-of-mass frame) | |
+| vg_v          | ```vg_v```     | m/s   | Bulk plasma velocity (velocity of the centre-of-mass frame, vector) | |
 | fg_v          | ```fg_v```     | m/s   | " | |
 | proton_vg_v | ```populations_v``` | m/s | Per-population bulk velocity | | |  
+| proton_vg_rho_thermal | ```populations_moments_thermal``` | 1/m³ | Number density for the **thermal** component of every population | |
+| proton_vg_v_thermal | " | m/s | Velocity (vector) for the **thermal** component of every population | |
+| proton_vg_ptensor_diagonal_thermal | " | Pa | Diagonal components of the pressure tensor for the **thermal** component of every population | |
+| proton_vg_ptensor_offdiagonal_thermal | " | Pa | Off-Diagonal components of the pressure tensor for the **thermal** component of every population | |
+| proton_vg_rho_nonthermal | ```populations_moments_nonthermal``` | 1/m³ | Number density for the **nonthermal** component of every population | |
+| proton_vg_v_nonthermal | " | m/s | Velocity (vector) for the **nonthermal** component of every population | |
+| proton_vg_ptensor_diagonal_nonthermal | " | Pa | Diagonal components of the pressure tensor for the **nonthermal** component of every population | |
+| proton_vg_ptensor_offdiagonal_nonthermal | " | Pa | Off-Diagonal components of the pressure tensor for the **nonthermal** component of every population | |
