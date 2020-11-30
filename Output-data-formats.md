@@ -81,3 +81,4 @@ Note that older simulation possibly use slightly different names, as the code is
 | proton_vg_v_nonthermal | " | m/s | Velocity (vector) for the **nonthermal** component of every population | |
 | proton_vg_ptensor_diagonal_nonthermal | " | Pa | Diagonal components of the pressure tensor for the **nonthermal** component of every population | |
 | proton_vg_ptensor_offdiagonal_nonthermal | " | Pa | Off-Diagonal components of the pressure tensor for the **nonthermal** component of every population | |
+| proton_minvalue | ```populations_vg_effectivesparsitythreshold``` | m^6/s³ | Effective sparsity threshold for every cell. | [Yann's PhD Thesis](http://urn.fi/URN:ISBN:978-952-336-001-3), page 91 |
