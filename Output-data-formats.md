@@ -82,3 +82,10 @@ Note that older simulation possibly use slightly different names, as the code is
 | proton_vg_ptensor _diagonal_nonthermal | " | Pa | Diagonal components of the pressure tensor for the **nonthermal** component of every population | |
 | proton_vg_ptensor _offdiagonal_nonthermal | " | Pa | Off-Diagonal components of the pressure tensor for the **nonthermal** component of every population | |
 | proton_minvalue | ```populations_vg _effectivesparsitythreshold``` | m^6/s³ | Effective sparsity threshold for every cell. | [Yann's PhD Thesis](http://urn.fi/URN:ISBN:978-952-336-001-3), page 91 |
+| proton_rholossadjust | ```populations_vg _rho_loss_adjust`` | 1/m³ | Tracks how much mass was lost in the sparse velocity space block removal | [Yann's PhD Thesis](http://urn.fi/URN:ISBN:978-952-336-001-3), page 90  |
+| vg_lbweight | ```vg_lbweight``` | arb. unit | Load balance metric, used for dynamic rebalancing of computational load between mpi tasks |   |
+| vg_maxdt_acceleration | ``vg_maxdt_acceleration`` | s | Maximum timestep limit of the acceleration solver | |
+| proton_vg_maxdt_acceleration | ``populations_vg _maxdt_acceleration`` | s | ", per-population | |
+| vg_maxdt_translation | ``vg_maxdt_translation`` | s | Maximum timestep limit of the translation solver | |
+| proton_vg_maxdt_translation | `` populations_vg_maxdt_translation`` | s | ", per-population | |
+
