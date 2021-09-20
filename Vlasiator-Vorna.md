@@ -14,16 +14,25 @@ Host vorna
 Remember to use ```ssh-copy-id <user>@<host>``` to copy your ssh-key to a target machine, enabling passwordless logins. The ProxyJump is the easiest way to pass through one or more jump hosts, but for a fully passwordless login, ssh-key needs to be copied for each proxy host. 
 
 ## Building Vlasiator
-Vlasiator requires the following module environment:
+As of September 2021 following the new setup deployment started on turso03, the following applies.
 
-     module load GCCcore/8.3.0
-     module load OpenMPI
-     module load Eigen
-     export VLASIATOR_ARCH="vorna_gcc"
+Building should be done in an interactive session. That is obtained using
+```
+/usr/bin/srun -M vorna --interactive -n 16 --mem=4G -p short -t 0:10:0 --pty bash
+```
+and you can modify the core count, memory, partition and wall time to suit your needs.
 
-It is suggested to place these commands in your `~/.bashrc` file and job scripts. The intel makefile on Vorna is not recommended and can cause all sorts of problems.
+You should use the `MAKE/Makefile/vorna_gcc` Makefile and load the modules as suggested in there, i.e.
+```
+export VLASIATOR_ARCH=vorna_gcc
+module purge
+module load GCC/10.2.0
+module load OpenMPI/4.0.5-GCC-10.2.0
+```
 
-NOTE: Do not load other modules like Python on top of this or your loaded module system can change due to dependcies!
+It is suggested to place these commands in your `~/.bashrc` file (if you want) and job scripts (definitely!). The intel makefile and others that may be in the repo are not recommended at the moment and can cause all sorts of problems.
+
+NOTE: Do not load other modules like Python on top of this or your loaded module system can change due to dependencies!
 
 # Running Vlasiator jobs on Vorna
 
@@ -35,9 +44,7 @@ IMPORTANT: Place your executables/binaries in `$PROJ` (`/proj/username/`) or a s
 However, `$PROJ` is a better place for the binary. Run your jobs in `$WRKDIR` (`/wrk/user/username/`), not in `$PROJ`.
 When the job has started, check the slurm output. If you see an error message about not being able to allocate disk space (0B available), cancel the job (`scancel JOBID`) and re-submit. a `wait` command was added to the jobscript to attempt to mitigate this LUSTRE quota reporting error.
 
-## Method 1 (srun) (recommended)
-
-here is an example job script
+Here is an example job script
 
      #!/bin/bash                                                                                                                           
      #SBATCH --time=0-00:10:00                                                                                                             
@@ -47,15 +54,16 @@ here is an example job script
      #SBATCH --exclusive                                                                                                                   
      #SBATCH --nodes=1                                                                                                                     
      #SBATCH -c 8                  # CPU cores per task                                                                                    
-     #SBATCH -n 4                  # number of tasks (4xnodes)                                                                             
-     #SBATCH --mem=52G             # memory per node                                                                                                   
+     #SBATCH -n 4                  # number of tasks (4xnodes)
+     #SBATCH --ntasks-per-node=4
+     #SBATCH --mem-per-cpu=1200M             # memory per core
      
      #Vorna has 2 x 8 cores                                                                                                                
      cores_per_node=16
      
-     module load GCCcore/8.3.0
-     module load OpenMPI
-     module load Eigen
+     module purge
+     module load GCCcore/10.2.0
+     module load OpenMPI/4.0.5-GCC-10.2.0
      executable="/proj/username/vlasiator"
      configfile="./Magnetosphere_small.cfg"
      umask 007
@@ -75,34 +83,10 @@ here is an example job script
      tasks=$(echo $total_units $t  | gawk '{print $1/$2}')
      tasks_per_node=$(echo $units_per_node $t  | gawk '{print $1/$2}')
      export OMP_NUM_THREADS=$t
-     export OMPI_MCA_btl_openib_allow_ib=1
-     export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
 
-     srun --mpi=pmix -n 1 -N 1 $executable --version
-     srun --mpi=pmix -n $tasks -N $nodes $executable --run_config=$configfile
+     srun --mpi=pmix_v2 -n 1 -N 1 $executable --version
+     srun --mpi=pmix_v2 -n $tasks -N $nodes $executable --run_config=$configfile
 
-This was tested with the following module environment active. You may get information about module switches as compute nodes may have a slightly different module environment.
-
-       1) GCCcore/8.3.0
-       2) zlib/1.2.11-GCCcore-8.3.0
-       3) binutils/2.32-GCCcore-8.3.0
-       4) GCC/8.3.0-2.32
-       5) numactl/2.0.12-GCCcore-8.3.0
-       6) XZ/5.2.4-GCCcore-8.3.0
-       7) libxml2/2.9.9-GCCcore-8.3.0
-       8) libpciaccess/0.14-GCCcore-8.3.0
-       9) hwloc/2.0.3-GCCcore-8.3.0
-      10) OpenMPI/4.0.1-GCC-8.3.0-2.32
-      11) Eigen/3.3.4
-
-Currently trying to run from the command line with srun results in errors. For running from the command line, try mpirun.
-
-## Method 2 (mpirun)
-
-Running with mpirun requires replacing the final two lines of the srun job script with the following:
-     
-     mpirun -n 1 $executable --version
-     mpirun -n $tasks $executable --run_config=$configfile
 
 # Background on building libraries on Vorna
 Zoltan and Boost need to be built for GCC. For other required libraries, follow the standard Vlasiator install instructions. This building has already been done and users should be able to directly use the libraries found in `/proj/groups/spacephysics`. These instructions are in case they need to be rebuilt for some reason.
