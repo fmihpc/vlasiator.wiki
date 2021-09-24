@@ -34,6 +34,13 @@ It is suggested to place these commands in your `~/.bashrc` file (if you want) a
 
 NOTE: Do not load other modules like Python on top of this or your loaded module system can change due to dependencies!
 
+If you get messages of the module command not being supported, add the following to your `~/.bashrc`:
+```
+if [ -f /etc/bashrc ]; then
+    . /etc/bashrc
+fi
+```
+
 # Running Vlasiator jobs on Vorna
 
 IMPORTANT: Place your executables/binaries in `$PROJ` (`/proj/username/`) or a subdirectory of that. Some applications SEGFAULT if binary is striped over multiple OST's. Alternatively, you can create a stripe=1 directory:
