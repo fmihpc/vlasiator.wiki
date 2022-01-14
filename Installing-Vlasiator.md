@@ -74,11 +74,10 @@ https://github.com/fmihpc/dccrg.git
 ```
 DCCRG needs a few libraries, the instructions for installing them are on this page. Further instructions can also be found in dccrg wiki: https://github.com/fmihpc/dccrg/wiki
 
-Currently Vlasiator uses the DCCRG version `01482cfba8`, so run
+Currently Vlasiator uses not the master branch of DCCRG, instead the "Vlasiator-version":
 ```
-git checkout 01482cfba8
+git checkout vlasiator-version
 ```
-in the cloned directory.
 
 ### Boost
 
