@@ -1,5 +1,5 @@
 Practical tip for plotting ionosphere data in Visit:
-* Download the `ne_110m_coastline.shp` coastline vector map from [https://github.com/nvkelso/natural-earth-vector](https://github.com/nvkelso/natural-earth-vector)
+* Download the `ne_110m_coastline.shp` coastline vector map from [https://github.com/nvkelso/natural-earth-vector](https://github.com/nvkelso/natural-earth-vector/tree/master/110m_physical)
 
 * Open the "Controls" Menu, and there "Commands". Go to the "Macros" tab.
 * Paste this into it:
