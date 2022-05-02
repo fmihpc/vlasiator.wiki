@@ -123,12 +123,20 @@ Note that it detects `gcc` (too) efficiently at least on Mahti, so you might nee
 
 
 ### Zoltan
-Download from http://www.cs.sandia.gov/Zoltan/
-
 This library is used for load balancing.
 
-#### Cray XC
-As for boost, we can use the cray-trillinos module.
+Generic installation (add prefix path and replace cc and CC with the correct MPI wrappers):
+```
+git clone git@github.com:sandialabs/Zoltan.git
+mkdir zoltan-build
+cd zoltan-build
+../Zoltan/configure --prefix=<path> --enable-mpi --with-gnumake --with-id-type=ullong CC=cc CXX=CC
+make -j 8
+make install
+```
+
+#### Cray
+As for boost, we can use the cray-trilinos module.
 ```
 module load cray-trilinos
 ```
