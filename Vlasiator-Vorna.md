@@ -134,3 +134,39 @@ Clean up
 
      cd ..
      rm -rf boost_1_69_0
+
+# GPU Acceleration
+
+To request a GPU from a gpu node, run e.g.
+
+`/usr/bin/srun --interactive -n1 -c8 --mem=4G -t00:15:00 -Mukko --constraint=v100 -pgpu --pty bash`
+
+This requests 1 node with 8 CPU cores, 4GB of memory, and 1 V100 GPU, from the GPU partition on Ukko, for 15 minutes. You can alternatively request A100 and P100 GPUs on this partition. [Detailed partition information here](https://wiki.helsinki.fi/display/it4sci/HPC+Environment+User+Guide).
+
+## CUDA
+
+For basic compiling and running CUDA applications you need to load a CUDA module (citation needed), for instance with the following commands:
+
+```
+module purge
+module load GCC/10.2.0
+module load CUDA/11.1.1-GCC-10.2.0
+```
+
+This loads GCC version 10.2.0 and CUDA version 11.1.1 for GCC 10.2.0.
+
+## HIP
+
+Two versions of HIP have been built for Ukko, v4.5 and v5.2. These can be used by running
+
+```
+module use /proj/group/spacephysics/modules/hip
+module load hip-[4.5|5.2]
+```
+
+This module will load all prerequisite modules needed by HIP and set the correct environment variables for compilation. To compile, run
+
+```
+hipcc $(HIP_IFLAGS) <rest of the compiler options and filenames>
+```
+The `HIP_IFLAGS` environment variable contains the flag `-I` and the path to the HIP header files. 
