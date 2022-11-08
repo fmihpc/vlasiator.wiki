@@ -94,6 +94,16 @@ Here is an example job script
      srun --mpi=pmix_v2 -n 1 -N 1 $executable --version
      srun --mpi=pmix_v2 -n $tasks -N $nodes $executable --run_config=$configfile
 
+## Checking on in running jobs
+It is also possible to do debugging by logging into nodes where Vlasiator is running. Some of these commands may prove helpful:
+
+     srun -M ukko --overlap --pty --jobid=$SLURM_JOBID bash
+     srun --jobid=$SLURM_JOBID --nodelist=node_name -N1 --pty /bin/bash
+
+You can pass -w to select multiple nodes, as in
+
+     srun --overlap --pty --jobid=$SLURM_JOBID -w $( squeue --jobs $SLURM_JOBID -o "%N" | tail -n 1 )
+
 
 # Background on building libraries on Vorna
 Zoltan and Boost need to be built for GCC. For other required libraries, follow the standard Vlasiator install instructions. This building has already been done and users should be able to directly use the libraries found in `/proj/groups/spacephysics`. These instructions are in case they need to be rebuilt for some reason.
