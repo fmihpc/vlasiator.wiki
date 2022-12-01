@@ -205,7 +205,7 @@ Installation instructions:
 If you want/have to build yourself:
 - Build VLSV as above first.
 - Then `cd visit-plugin`.
-- Edit `vlsv.xml` so that it points to your vlsv directory where you just built vlsv. Also remove the line `-lmpi`. You can use `xmledit` for that, which you can find in the visit installation directory in the `bin` for the version and architecture you are using, e.g. $HOME/visit/3.0.2/linux-x86_64/bin/`.
+- Edit `vlsv.xml` so that it points to your vlsv directory where you just built vlsv. You can use `xmledit` for that, which you can find in the visit installation directory in the `bin` for the version and architecture you are using, e.g. $HOME/visit/3.0.2/linux-x86_64/bin/`.
 - Locate `xml2cmake` in the same location, and run that `xml2cmake -clobber vlsv.xml`.
 - Run `cmake CMakeLists.txt`.
 - Run `make` to build and install, `make -j 4` makes it faster but it won't work well with a lot more than 4.
