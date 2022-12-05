@@ -60,6 +60,13 @@ make -j 12 tools
 ```
 to make the [[tools|Vlasiator-(CXX)-tools]].
 
+### OpenMPI 4 IO bug
+
+We have noticed on several platforms that the VLSV output files are broken when using OpenMPI 4. If this seems to happen to you too (files unreadable/garbled), add the following flag to your job script at runtime:
+```
+export OMPI_MCA_io=^ompio
+```
+
 ## Detailed installation instructions for Libraries
 
 ### DCCRG
