@@ -1,4 +1,6 @@
-Practical tip for plotting ionosphere data in Visit:
+Practical tips for plotting ionosphere data in Visit:
+
+## Coastlines visualization
 * Download the `ne_110m_coastline.shp` coastline vector map from [https://github.com/nvkelso/natural-earth-vector](https://github.com/nvkelso/natural-earth-vector/tree/master/110m_physical)
 
 * Open the "Controls" Menu, and there "Commands". Go to the "Macros" tab.
@@ -116,3 +118,11 @@ RegisterMacro("Add world map", user_macro_Add_world_map)
 * There, you'll now find a new button that magically adds a world map to a plotting window!
 
 This also works for any other plot, but I presume it is pretty useless for anything else but ionosphere plots.
+
+## Truecolor globe
+
+* Find the truecolor globe from `turso:/wrk-vakka/group/spacephysics/vlasiator/temp/globe.vtk`
+* With VisIt, add a truecolor plot of the variable `color` -> shows the globe in units of RE
+* Use a transform operator to rotate as desired
+* Uses (heavily downsampled) NASA [Blue Marble Next Generation](https://visibleearth.nasa.gov/collection/1484/blue-marble) imagery. If you manage to set up a proper textured sphere in VisIt, feel free to update the globe data!
+
