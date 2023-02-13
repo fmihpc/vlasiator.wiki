@@ -233,9 +233,8 @@ Papi is optional, and only needed if CXXFLAGS += -DPAPI_MEM is defined in the ma
 
 If not, it can most of the time be compiled with the typical method:
 ```
-wget http://icl.cs.utk.edu/projects/papi/downloads/papi-5.4.3.tar.gz
-tar xf papi-5.4.3.tar.gz
-cd papi-5.4.3/src
+git clone https://bitbucket.org/icl/papi.git
+cd papi/src
 ./configure --prefix=${HOME}/libraries/papi
 make
 make install
