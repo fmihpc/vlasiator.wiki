@@ -27,10 +27,7 @@ And also a number of optional but useful libraries
  * [Jemalloc](www.canonware.com/jemalloc/download.html) Memory allocator with reduced memory fragmentation ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#jemalloc))
  * [Papi](http://icl.cs.utk.edu/papi/) Memory measurement, module often available ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#papi))
  
-Additionally the vlsv2silo tool also needs (if you want to convert VLSV to silo, which is usally not needed):
- * [Silo](https://wci.llnl.gov/codes/silo/)([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#silo))
-
-On debian-based system (such as ubuntu and cubbli), some of the dependencies are provided as packages, installable via `apt-get install libeigen3-dev libboost-dev libboost-program-options-dev libsilo-dev libopenmpi-dev`
+On debian-based system (such as ubuntu and cubbli), some of the dependencies are provided as packages, installable via `apt-get install libeigen3-dev libboost-dev libboost-program-options-dev libopenmpi-dev`
 
 use of the boost-latest ppa (https://launchpad.net/~boost-latest/+archive/ppa) ppa is reccomended on ubuntu.
 
@@ -266,25 +263,3 @@ cp -r eigen-3.2.8/Eigen $HOME/libraries/eigen
 
 NOTE: Eigen 3.3.8 has an "'eigen_assert_exception' is not a member of 'Eigen'" bug during compilation. Do not use this specific version.
 
-### Silo
-Fileformat. Used by vlsv2silo to convert vslv files into Silo files that 
-can be opened directly with VisIt visualization tool without extra plugins. 
-The tool is a legacy tool, and in most cases there is no need to install silo.
-
-On debian-based system (such as ubuntu and cubbli) it is installable via
-`apt-get install libsilo-dev `
-
-On other platforms it can be downloaded from: https://wci.llnl.gov/codes/silo/downloads.html
-
-If compiled on a Cray, or other more special machines then one first needs to define compilers:
-```
-export CXX=CC
-export CC=cc 
-```
-
-Then configure and make:
-```
-./configure --disable-fortran --disable-silex --disable-browser --without-Qt-lib --without-x --prefix ${HOME}
-make -j 12
-make install
-```
