@@ -3,7 +3,7 @@
 * [[Installing Vlasiator]]
 * [[Test Package]]
 * [Analysator](https://github.com/fmihpc/analysator/wiki) framework for analysing data in python & MayaVi
-* [Vlasiator.jl](https://henry2004y.github.io/Vlasiator.jl/dev/)
+* [Vlasiator.jl](https://henry2004y.github.io/Vlasiator.jl/stable/)
 * [[Ionosphere plotting]]
 * [[Profiling Vlasiator with TAU]]
 
