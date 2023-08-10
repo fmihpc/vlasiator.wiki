@@ -230,7 +230,7 @@ Papi is optional, and only needed if CXXFLAGS += -DPAPI_MEM is defined in the ma
 
 If not, it can most of the time be compiled with the typical method:
 ```
-git clone https://bitbucket.org/icl/papi.git
+git clone https://github.com/icl-utk-edu/papi.git https://bitbucket.org/icl/papi.git
 cd papi/src
 ./configure --prefix=${HOME}/libraries/papi
 make
