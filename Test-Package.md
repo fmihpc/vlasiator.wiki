@@ -32,6 +32,8 @@ This can be done if a safe change is done which changes results, e.g., an algori
 2. Run tests as usually
 3. Update reference_revision in small_test_machninename.sh to the reference string given by the run, and set create_verification_files to 0.
 
+## Selecting which tests should be run (optional)
+Editing the file `small_test_definitions.sh` you will find a line like `run_tests=( 1 2 3 4 5 6 7 8 9 10 11 12 13 14 17 18 19)` followed by settings being set for enumerated testpackage test simulations. You can edit the list contained within the run_tests variable to only run select tests, if necessary.
 
 ## Porting testpackage to new machine
 When moving to a new machine one has two options for generating reference data. Either one generates a new set of reference data which implies trust in the compiled version, or one can transfer old reference data from another system.
