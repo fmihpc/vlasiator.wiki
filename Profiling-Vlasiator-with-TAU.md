@@ -27,10 +27,11 @@ using
 
 This example uses `pthread` instead of `openmp`: Add unformation
 
-Tracing post-processing is required, output `.json` files can be opened with https://ui.perfetto.dev after making some correction to the file (missing bracket or something at end?): 
+Tracing post-processing is required, output `.json` files can be opened with https://ui.perfetto.dev after adding a missing square bracket `]` to the end of the file: 
 ```
 export TAU_TRACE=1; mpirun –np 64 tau_exec ./a.out; tau_treemerge.pl;
 tau_trace2json tau.trc tau.edf –chrome –ignoreatomic –o app.json
+echo ']' >>app.json
 ```
 
 Event-based sampling (EBS, `TAU_SAMPLING=1`) should work, but at least multi-node jobs fail to progress.
