@@ -2,6 +2,7 @@ Installing Vlasiator is easy and straightforward!
 
 These steps should be taken:
 * Install libraries 
+* Clone Vlasiator _with submodule support_
 * Make new makefile for your machine in MAKE folder
 * Compile!
 
@@ -12,16 +13,18 @@ Here are some general steps. More machine-specific details may be detailed on on
 ### 1. Install libraries
 
 Vlasiator needs a number of libraries:
- * [DCCRG](https://github.com/fmihpc/dccrg) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#dccrg))
  * [Zoltan](http://www.cs.sandia.gov/zoltan/) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#zoltan))
  * [Boost](http://www.boost.org/) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#boost))
  * [Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#eigen))
  * [Vectorclass](http://www.agner.org/optimize/#vectorclass) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#vectorclass))
  * [Phiprof](https://github.com/fmihpc/phiprof) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#phiprof))
  * [VLSV](https://github.com/fmihpc/vlsv) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#vlsv))
- * [FsGrid](https://github.com/fmihpc/fsgrid) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#fsgrid))
  * MPI
  * C++11 compiler with OpenMP >=3 support
+These libraries are handled via `git submodules` (nb. clone/pull instructions for submodules below), you do not need to install these separately.
+ * [DCCRG](https://github.com/fmihpc/dccrg) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#dccrg))
+ ** See the linked install instructions for required libraries!
+ * [FsGrid](https://github.com/fmihpc/fsgrid) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#fsgrid))
 
 And also a number of optional but useful libraries
  * [Jemalloc](www.canonware.com/jemalloc/download.html) Memory allocator with reduced memory fragmentation ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#jemalloc))
@@ -29,15 +32,27 @@ And also a number of optional but useful libraries
  
 On debian-based system (such as ubuntu and cubbli), some of the dependencies are provided as packages, installable via `apt-get install libeigen3-dev libboost-dev libboost-program-options-dev libopenmpi-dev`
 
-use of the boost-latest ppa (https://launchpad.net/~boost-latest/+archive/ppa) ppa is reccomended on ubuntu.
+use of the boost-latest ppa (https://launchpad.net/~boost-latest/+archive/ppa) ppa is recommended on Ubuntu.
 
 See detailed library installation instructions at the end of this page.
 
-### 2. Make new makefile
+### 2. Clone Vlasiator
+
+We are transferring to use `git submodules` for the dependent libraries. So far, some of the header libraries have been moved to this framework, and some need to be installed manually (see above).
+
+Use the `--recurse-submodules` when cloning, pulling, or checking out branches.
+```
+git clone --recurse-submodules https://github.com/fmihpc/vlasiator
+git checkout <branch> --recurse-submodules
+git submodule update --init --recursive
+```
+
+
+### 3. Make new makefile
 
 The main makefile is in the vlasiator main folder. There should be no need to modify that. All settings are in a separate machine specific file that is in the MAKE folder, where compiler names, compiler flags and library locations are set. In the MAKE folder there are several examples from various machines. The file name is Makefile.machine_name, where machine_name is whatever you want to call your machine. It is best to start from a makefile that is similar to the machine you are compiling on. The Makefile.home corresponds to a Linux computer with all libraries in `${HOME}/lib` and `${HOME}/include`.
 
-### 3. Compile!
+### 4. Compile!
 
 After one has created the makefile, one should set an environment variable with the name of your machine, matching the name used for the MAKE/Makefile.machine_name file. For example, to use the home makefile one can set it like this:
 ```
@@ -78,10 +93,7 @@ https://github.com/fmihpc/dccrg.git
 ```
 DCCRG needs a few libraries, the instructions for installing them are on this page. Further instructions can also be found in dccrg wiki: https://github.com/fmihpc/dccrg/wiki
 
-Currently Vlasiator uses not the master branch of DCCRG, instead the "Vlasiator-version":
-```
-git checkout vlasiator-version
-```
+Currently Vlasiator uses not the master branch of DCCRG, instead the `vlasiator-version` branch. This is handled by submodules.
 
 ### Boost
 
