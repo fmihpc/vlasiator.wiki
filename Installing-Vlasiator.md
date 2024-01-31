@@ -16,14 +16,13 @@ Vlasiator needs a number of libraries:
  * [Zoltan](http://www.cs.sandia.gov/zoltan/) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#zoltan))
  * [Boost](http://www.boost.org/) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#boost))
  * [Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#eigen))
- * [Vectorclass](http://www.agner.org/optimize/#vectorclass) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#vectorclass))
  * [Phiprof](https://github.com/fmihpc/phiprof) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#phiprof))
  * [VLSV](https://github.com/fmihpc/vlsv) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#vlsv))
  * MPI
  * C++11 compiler with OpenMP >=3 support
 These libraries are handled via `git submodules` (nb. clone/pull instructions for submodules below), you do not need to install these separately.
  * [DCCRG](https://github.com/fmihpc/dccrg) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#dccrg))
- ** See the linked install instructions for required libraries!
+ * [Vectorclass](http://www.agner.org/optimize/#vectorclass) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#vectorclass))
  * [FsGrid](https://github.com/fmihpc/fsgrid) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#fsgrid))
 
 And also a number of optional but useful libraries
@@ -47,6 +46,45 @@ git checkout <branch> --recurse-submodules
 git submodule update --init --recursive
 ```
 
+Some wise words of the pitfalls of submodules:
+> So trying with a fresh clone with **no** --recurse-submodules, this gets the correct vlasiator-version target for dccrg:
+> 
+> `git checkout dev`
+> `git pull origin dev --recurse-submodules`
+> 
+> This works as well
+> 
+> `git checkout dev --recurse-submodules`
+> `git submodule update --init --recursive`
+> 
+> This does not fetch the correct submodule commits:
+> 
+> `git checkout dev`
+> 
+> This does not fetch submodules by itself:
+> 
+> `git checkout dev --recurse-submodules`
+> 
+> but it needs then
+> 
+> `git submodule update --init --recursive`
+> 
+> But,
+> 
+> `git checkout dev`
+> `git submodule update --init --recursive`
+> 
+> is bad, since that will get the default master branch tip as the submodule commits and then updates the submodules to those ones.
+>
+> But then, if you start with
+> 
+> `git clone --recurse-submodules https://github.com/fmihpc/vlasiator`
+> 
+> you can do
+> 
+> `git checkout dev`
+> `git submodule update --init --recursive`
+>
 
 ### 3. Make new makefile
 
