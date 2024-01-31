@@ -20,12 +20,13 @@ Vlasiator needs a number of libraries:
  * [VLSV](https://github.com/fmihpc/vlsv) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#vlsv))
  * MPI
  * C++11 compiler with OpenMP >=3 support
-These libraries are handled via `git submodules` (nb. clone/pull instructions for submodules below), you do not need to install these separately.
+
+The following libraries are handled via `git submodules` (nb. clone/pull instructions for submodules below), you do not need to install these separately:
  * [DCCRG](https://github.com/fmihpc/dccrg) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#dccrg))
  * [Vectorclass](http://www.agner.org/optimize/#vectorclass) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#vectorclass))
  * [FsGrid](https://github.com/fmihpc/fsgrid) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#fsgrid))
 
-And also a number of optional but useful libraries
+And also a number of optional but useful libraries:
  * [Jemalloc](www.canonware.com/jemalloc/download.html) Memory allocator with reduced memory fragmentation ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#jemalloc))
  * [Papi](http://icl.cs.utk.edu/papi/) Memory measurement, module often available ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#papi))
  
@@ -216,8 +217,8 @@ Note (Puhti and later): the `sed` and `export`s might not be needed. Make sure t
 You can follow the installation instructions on DCCRG's wiki.(https://github.com/fmihpc/dccrg/wiki/Install).
 
 ### Vectorclass
-Download Vectorclass library from: http://www.agner.org/optimize/
-Watch out: version 2 of this library uses advanced metaprogramming tricks that do not seem to sit well with compilers in common HPC environments. For the time being, it is recommended to use version 1 from here: https://github.com/vectorclass/version1
+Download Vectorclass library from: http://www.agner.org/optimize/ https://github.com/vectorclass/version2
+Watch out: version 2 of this library uses advanced metaprogramming tricks that may not sit well with compilers in common HPC environments. If you run into issues, you can try version 1 from here: https://github.com/vectorclass/version1
 
 We use this to vectorize Vlasov propagation with SSE2/AVX. It is a header library so the header files only need to be placed in a include folder.
 
