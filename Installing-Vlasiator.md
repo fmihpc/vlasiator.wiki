@@ -46,8 +46,8 @@ git clone --recurse-submodules https://github.com/fmihpc/vlasiator
 git checkout <branch> --recurse-submodules
 git submodule update --init --recursive
 ```
-
-Some wise words of the pitfalls of submodules:
+Information on submodules is available e.g. at https://www.git-scm.com/book/en/v2/Git-Tools-Submodules
+with some additional wise words of the pitfalls of submodules below:
 > So trying with a fresh clone with **no** --recurse-submodules, this gets the correct vlasiator-version target for dccrg:
 > 
 > `git checkout dev`
