@@ -281,17 +281,17 @@ make
 make install
 ```
 ### jemalloc
-Download from http://www.canonware.com/jemalloc/download.html
+Download from https://github.com/jemalloc/jemalloc/releases
 
-jemalloc is an optional replacement for the normal malloc/free routines. It is optimized for minimizing memory fragmentation, and it can be of tremendous importance and is strongly recommended, see #25 
+jemalloc (http://jemalloc.net/) is an optional replacement for the normal malloc/free routines. It is optimized for minimizing memory fragmentation, and it can be of tremendous importance and is strongly recommended, see #25 
 
 Current testing indicates that jemalloc should be compiled with support for transparent huge pages disabled. To perform this, add the flag --disable-thp during configuration.
 
 To compile one would typically do something like this (replace prefix path with the correct one, and update version if there is a newer one)
 ```
-wget -O jemalloc-4.0.4.tar.bz2 https://github.com/jemalloc/jemalloc/releases/download/4.0.4/jemalloc-4.0.4.tar.bz2
-tar xf jemalloc-4.0.4.tar.bz2
-cd jemalloc-4.0.4
+wget -O https://github.com/jemalloc/jemalloc/releases/download/5.3.0/jemalloc-5.3.0.tar.bz2
+tar xf jemalloc-5.3.0.tar.bz2
+cd jemalloc-5.3.0
 ./configure --prefix=${HOME}/libraries/jemalloc --with-jemalloc-prefix=je_
 make
 make install
@@ -300,9 +300,9 @@ make install
 ### Eigen
 Download from http://eigen.tuxfamily.org/index.php?title=Main_Page. One does not need to compile anything, it is enough to copy the Eigen sub-folder. Replace in the following instructions the version and paths:
 ```
-wget https://gitlab.com/libeigen/eigen/-/archive/3.2.8/eigen-3.2.8.tar.bz2
-tar -xvf eigen-3.2.8.tar.bz2
-cp -r eigen-3.2.8/Eigen $HOME/libraries/eigen
+wget https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz
+tar -xvf eigen-3.4.0.tar.gz
+cp -r eigen-3.4.0/Eigen $HOME/libraries/eigen
 ```
 
 NOTE: Eigen 3.3.8 has an "'eigen_assert_exception' is not a member of 'Eigen'" bug during compilation. Do not use this specific version.
