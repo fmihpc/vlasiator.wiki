@@ -27,7 +27,7 @@ The following libraries are handled via `git submodules` (nb. clone/pull instruc
  * [FsGrid](https://github.com/fmihpc/fsgrid) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#fsgrid))
 
 And also a number of optional but useful libraries:
- * [Jemalloc](www.canonware.com/jemalloc/download.html) Memory allocator with reduced memory fragmentation ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#jemalloc))
+ * [Jemalloc](http://jemalloc.net/) Memory allocator with reduced memory fragmentation ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#jemalloc))
  * [Papi](http://icl.cs.utk.edu/papi/) Memory measurement, module often available ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#papi))
  
 On debian-based system (such as ubuntu and cubbli), some of the dependencies are provided as packages, installable via `apt-get install libeigen3-dev libboost-dev libboost-program-options-dev libopenmpi-dev`
