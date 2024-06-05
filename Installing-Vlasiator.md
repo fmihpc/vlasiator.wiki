@@ -1,36 +1,38 @@
-Installing Vlasiator is easy and straightforward!
+## Installing Vlasiator is easy and straightforward!
 
-These steps should be taken:
+## These steps should be taken:
 * Install libraries 
 * Clone Vlasiator _with submodule support_
 * Make new makefile for your machine in MAKE folder
 * Compile!
 
-Here are some general steps. More machine-specific details may be detailed on one of the following pages:
+Here are some general steps.
 
-* [Cray XC40/30 (Voima, Sisu, Hornet)](https://github.com/fmihpc/vlasiator-internal/wiki/Installing-Vlasiator----Cray-XC40-30) (internal wiki link, only gives some extra modules that can be used)
-* [Vorna](https://github.com/fmihpc/vlasiator/wiki/Vlasiator-Vorna)
 ### 1. Install libraries
 
 Vlasiator needs a number of libraries:
  * [Zoltan](http://www.cs.sandia.gov/zoltan/) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#zoltan))
  * [Boost](http://www.boost.org/) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#boost))
- * [Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#eigen))
  * [Phiprof](https://github.com/fmihpc/phiprof) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#phiprof))
  * [VLSV](https://github.com/fmihpc/vlsv) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#vlsv))
  * MPI
- * C++11 compiler with OpenMP >=3 support
+ * C++17 compiler with OpenMP >=3 support
 
 The following libraries are handled via `git submodules` (nb. clone/pull instructions for submodules below), you do not need to install these separately:
  * [DCCRG](https://github.com/fmihpc/dccrg) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#dccrg))
  * [Vectorclass](http://www.agner.org/optimize/#vectorclass) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#vectorclass))
  * [FsGrid](https://github.com/fmihpc/fsgrid) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#fsgrid))
+ * [Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#eigen))
+ * [Hashinator](https://github.com/fmihpc/hashinator) CPU/GPU hash map and vector library, used by the GPU branch only. ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#hashinator))
 
 And also a number of optional but useful libraries:
  * [Jemalloc](http://jemalloc.net/) Memory allocator with reduced memory fragmentation ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#jemalloc))
  * [Papi](http://icl.cs.utk.edu/papi/) Memory measurement, module often available ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#papi))
- 
-On debian-based system (such as ubuntu and cubbli), some of the dependencies are provided as packages, installable via `apt-get install libeigen3-dev libboost-dev libboost-program-options-dev libopenmpi-dev`
+
+ * [Umpire](https://github.com/llnl/umpire) Memory allocator with support for GPU memory domains ([install instructions](https://github.com/fmihpc/vlasiator/wiki/Installing-Vlasiator#umpire))
+
+
+On debian-based system (such as ubuntu and cubbli), some of the dependencies are provided as packages, installable via `apt-get install libboost-dev libboost-program-options-dev libopenmpi-dev`
 
 use of the boost-latest ppa (https://launchpad.net/~boost-latest/+archive/ppa) ppa is recommended on Ubuntu.
 
@@ -111,26 +113,11 @@ make -j 12 tools
 ```
 to make the [[tools|Vlasiator-(CXX)-tools]].
 
-## Detailed installation instructions for Libraries
-
-### DCCRG
-
-DCCRG is a pure header library so one needs to fetch it and make sure it is included (see Makefile.your-arch).
-```
-git clone git@github.com:fmihpc/dccrg.git
-```
-If the ssh clone fails, use the https protocol.
-```
-https://github.com/fmihpc/dccrg.git
-```
-DCCRG needs a few libraries, the instructions for installing them are on this page. Further instructions can also be found in dccrg wiki: https://github.com/fmihpc/dccrg/wiki
-
-Currently Vlasiator uses not the master branch of DCCRG, instead the `vlasiator-version` branch. This is handled by submodules.
+## Detailed installation instructions for Libraries (downloaded and built)
 
 ### Boost
 
 Boost (http://www.boost.org/) provides Vlasiator (and DCCRG) with some datastructures that are not in the pre C++11 standard. We also use the [program options](http://www.boost.org/doc/libs/1_55_0/doc/html/program_options.html) module for reading cfg parameters (with some wrapper functions).
-
 
 #### Debian-based systems
 
@@ -214,20 +201,7 @@ make install
 Note (Puhti and later): the `sed` and `export`s might not be needed. Make sure to `unset` the flags or it might mess up the compilation of other libraries down the list.
 
 #### Others
-You can follow the installation instructions on DCCRG's wiki.(https://github.com/fmihpc/dccrg/wiki/Install).
-
-### Vectorclass
-Download Vectorclass library from: http://www.agner.org/optimize/ https://github.com/vectorclass/version2
-Watch out: version 2 of this library uses advanced metaprogramming tricks that may not sit well with compilers in common HPC environments. If you run into issues, you can try version 1 from here: https://github.com/vectorclass/version1
-
-We use this to vectorize Vlasov propagation with SSE2/AVX. It is a header library so the header files only need to be placed in a include folder.
-
-Additionally, `vector3d.h` needs to be copied from a now separate repo:
-```
-git clone git@github.com:vectorclass/add-on.git
-cp add-on/vector3d/vector3d.h <PATH TO VECTORCLASS>
-```
-into the directory where the remaining vector class headers are lying.
+You can follow the installation instructions on DCCRG's wiki (https://github.com/fmihpc/dccrg/wiki/Install).
 
 ### phiprof
 Clone the latest version from: https://github.com/fmihpc/phiprof/ 
@@ -246,7 +220,7 @@ Installation instructions:
  * Change ARCH at the top of the Makefile to you new Makefile.ARCH
  * make
 
-### VLSV plugin for VisIt
+#### VLSV plugin for VisIt
 - Install VisIt or use a pre-installed version for the machine you target.
 - Ask around if someone has the plugin compiled already on that machine. If yes, copy their `$HOME/.visit/<version>/<arch>/plugins/databases/*Vlsv*` into the same path in your home directory.
 
@@ -261,12 +235,6 @@ If you want/have to build yourself:
 Note: As of Nov. 2020 it will complain about a VTK API function. You can checkout the version from https://github.com/fmihpc/vlsv/pull/41  until this is merged, or you can comment out the offending lines when building.
 - NB for the pending update version, CXXFLAGS in vlsv.xml are also updated with -DNEW_VTK_API replaced with -DVTK_API=81 (corresponds to VTK API for Mahti VisIt, 3.1). For fresh VisIt versions, the included flag should be good.
 
-### fsgrid
-Download from https://github.com/fmihpc/fsgrid.
-
-This is the mesh library for cartesian domain decomposition of the fieldsolver.
-It is a header-only library, and the only thing required for vlasiator is that the fsgrid.hpp file is available in its include path.
-
 ### papi
 Download from http://icl.cs.utk.edu/papi/
 
@@ -280,6 +248,7 @@ cd papi/src
 make
 make install
 ```
+
 ### jemalloc
 Download from https://github.com/jemalloc/jemalloc/releases
 
@@ -297,14 +266,70 @@ make
 make install
 ```
 
+### Umpire
+Umpire (https://computing.llnl.gov/projects/umpire) is a resource management library that allows the discovery, provision, and management of memory on machines with multiple memory devices like NUMA and GPUs. 
+
+Download from https://github.com/llnl/umpire or use `git clone --recursive https://github.com/LLNL/Umpire.git`. If you did not clone recursively, ensure submodules are present with `git submodule init && git submodule update`. Make sure that you have your required compile environment set up and the correct modules loaded. Enter the build directory:
+```
+$ mkdir build && cd build
+```
+Sample build commands for different systems include (the CMAKE_CUDA_ARCHITECTURES flag is optional):
+```
+$ cmake .. -DCMAKE_INSTALL_PREFIX=/path/umpire -DENABLE_CUDA=On -DCMAKE_CUDA_ARCHITECTURES=80
+$ cmake .. -DCMAKE_INSTALL_PREFIX=/path/umpire -DENABLE_HIP=On -DCMAKE_CXX_COMPILER=hipcc
+```
+CMake will provide output about which compiler is being used. Once CMake has completed, Umpire can be built and installed to the target directory with Make:
+```
+$ make -j 10
+$ make install
+```
+
+
+## Detailed installation instructions for Libraries (included via submodules)
+
+### DCCRG
+
+DCCRG is a pure header library so one needs to fetch it and make sure it is included (see Makefile.your-arch). _The recommended way to get DCCRG is via the submodule system._ Manual cloning is possible with
+```
+git clone git@github.com:fmihpc/dccrg.git
+```
+or
+```
+https://github.com/fmihpc/dccrg.git
+```
+Further instructions can also be found in dccrg wiki: https://github.com/fmihpc/dccrg/wiki.
+Currently Vlasiator uses not the master branch of DCCRG, instead the `vlasiator-version` branch. This is also handled by submodules.
+
+### Vectorclass
+_The Vectorclass library is managed via submodules._ We use this to vectorize Vlasov propagation with SSE2/AVX. It is a header library so the header files only need to be placed in a include folder.
+
+Manual downloading of the Vectorclass library is available at: http://www.agner.org/optimize/ https://github.com/vectorclass/version2
+Watch out: version 2 of this library uses advanced metaprogramming tricks that may not sit well with compilers in common HPC environments. If you run into issues, you can try version 1 from here: https://github.com/vectorclass/version1
+Additionally, `vector3d.h` needs to be copied from a now separate repo:
+```
+git clone git@github.com:vectorclass/add-on.git
+cp add-on/vector3d/vector3d.h <PATH TO VECTORCLASS>
+```
+into the directory where the remaining vector class headers are lying.
+
+### fsgrid
+_Included via submodules._ Manual download possible from https://github.com/fmihpc/fsgrid.
+
+This is the mesh library for cartesian domain decomposition of the fieldsolver.
+It is a header-only library, requiring no compilation or configuration.
+
+### Hashinator
+_Included via submodules._ Manual download possible from https://github.com/fmihpc/hashinator.
+Hashinator is the GPU branch library for heterogeneous CPU-GPU hash maps and vectors. 
+It is a header-only library, requiring no compilation or configuration.
+
 ### Eigen
-Download from http://eigen.tuxfamily.org/index.php?title=Main_Page. One does not need to compile anything, it is enough to copy the Eigen sub-folder. Replace in the following instructions the version and paths:
+Included via submodules. Manual download possible from http://eigen.tuxfamily.org/index.php?title=Main_Page or https://gitlab.com/libeigen/eigen. It is a header-only library, requiring no compilation or configuration.
 ```
 wget https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz
 tar -xvf eigen-3.4.0.tar.gz
 cp -r eigen-3.4.0/Eigen $HOME/libraries/eigen
 ```
-
 NOTE: Eigen 3.3.8 has an "'eigen_assert_exception' is not a member of 'Eigen'" bug during compilation. Do not use this specific version.
 
 # Obsolete/Troubleshooting
@@ -315,3 +340,8 @@ We have noticed on several platforms that the VLSV output files are broken when 
 ```
 export OMPI_MCA_io=^ompio
 ```
+
+# Old machine-specific details
+
+* [Cray XC40/30 (Voima, Sisu, Hornet)](https://github.com/fmihpc/vlasiator-internal/wiki/Installing-Vlasiator----Cray-XC40-30) (internal wiki link, only gives some extra modules that can be used)
+* [Vorna](https://github.com/fmihpc/vlasiator/wiki/Vlasiator-Vorna)
