@@ -344,4 +344,4 @@ export OMPI_MCA_io=^ompio
 # Old machine-specific details
 
 * [Cray XC40/30 (Voima, Sisu, Hornet)](https://github.com/fmihpc/vlasiator-internal/wiki/Installing-Vlasiator----Cray-XC40-30) (internal wiki link, only gives some extra modules that can be used)
-* [Vorna](https://github.com/fmihpc/vlasiator/wiki/Vlasiator-Vorna)
+* [Vlasiator on Turso (UH local cluster)](https://github.com/fmihpc/vlasiator/wiki/Vlasiator-on-Turso-(UH-local-cluster))
