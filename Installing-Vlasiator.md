@@ -1,5 +1,9 @@
 ## Installing Vlasiator is easy and straightforward!
 
+See also:
+* [[Installation instructions for Vlasiator on EuroHPC systems]]
+* [Vlasiator on Turso (UH local cluster)](https://github.com/fmihpc/vlasiator/wiki/Vlasiator-on-Turso-(UH-local-cluster))
+
 ## These steps should be taken:
 * Install libraries 
 * Clone Vlasiator _with submodule support_
@@ -344,4 +348,3 @@ export OMPI_MCA_io=^ompio
 # Old machine-specific details
 
 * [Cray XC40/30 (Voima, Sisu, Hornet)](https://github.com/fmihpc/vlasiator-internal/wiki/Installing-Vlasiator----Cray-XC40-30) (internal wiki link, only gives some extra modules that can be used)
-* [Vlasiator on Turso (UH local cluster)](https://github.com/fmihpc/vlasiator/wiki/Vlasiator-on-Turso-(UH-local-cluster))
