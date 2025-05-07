@@ -28,6 +28,14 @@ Library build not yet implemented
 	./build_libraries.sh lumi_2403
 	export VLASIATOR_ARCH=lumi_2403
 
+## BSC MARE NOSTRUM 5 GPP (CPU)
+
+	export VLASIATOR_ARCH=MN5_gpp
+
+## BSC MARE NOSTRUM 5 ACC (GPU)
+
+Not yet implemented
+
 ## CINECA LEONARDO BOOSTER
 
 	module load gcc/12.2.0 openmpi/4.1.6--gcc--12.2.0 nvhpc/23.11 cuda/12.1
@@ -64,11 +72,13 @@ Use the `it4ifree` command to find project information
 
 Karolina GPU has 2 x 64 cores per node, 8x GPU accelerator NVIDIA A100 per node, 320GB HBM2 memory per node
 
-        module load OpenMPI/4.1.6-GCC-12.2.0-CUDA-12.4.0
-        module load PAPI/7.0.1-GCCcore-12.2.0
-        ./build_libraries.sh karolina_cuda
-        cd /scratch/project/dd-23-181/vlasiator/testpackage/
-        export VLASIATOR_ARCH=karolina_cuda
+	module load OpenMPI/4.1.6-GCC-12.2.0-CUDA-12.4.0
+	module load PAPI/7.0.1-GCCcore-12.2.0
+	./build_libraries.sh karolina_cuda
+	export VLASIATOR_ARCH=karolina_cuda
+
+Run with:
+
 	export OMP_PLACES=cores
 	export OMP_PROC_BIND=close
 	export SRUN_CPUS_PER_TASK=$SLURM_CPUS_PER_TASK
@@ -85,6 +95,9 @@ Karolina CPU has 2 x 64 cores per node.
 	module load OpenMPI/5.0.3-GCC-13.3.0
 	./build_libraries.sh karolina_gcc
 	export VLASIATOR_ARCH=karolina_gcc
+
+Run with
+
 	export OMP_PLACES=cores
 	export OMP_PROC_BIND=close
 	export SRUN_CPUS_PER_TASK=$SLURM_CPUS_PER_TASK
@@ -92,6 +105,9 @@ Karolina CPU has 2 x 64 cores per node.
 
 or
 
+	export OMP_PLACES=cores
+	export OMP_PROC_BIND=close
+	export SRUN_CPUS_PER_TASK=$SLURM_CPUS_PER_TASK
 	srun --cpu-bind=cores --cpus-per-task=$OMP_NUM_THREADS
 
 Good placement of threads.
@@ -104,3 +120,23 @@ Not yet implemented
 
 ## DEUCALION
 Not yet implemented
+
+## MELUXINA
+Not yet implemented
+
+## JUPITER
+Not yet implemented
+
+# Verifying thread placement
+
+To fully exploit the available performance of clusters, it is imperative to ensure correct placement of OpenMP threads on cores with correct NUMA affinities. For GPU use, threads must also be placed on cores which have good affinity with the available GPU device. Below are listed some tools which can be used to verify good thread placement:
+
+	srun --jobid=# --overlap --pty /usr/bin/bash (or just htop)
+	rocm-smi --showtoponuma (for AMD GPUs)
+	nvidia-smi topo -m (for NVIDIA GPUs)
+	lscpu | grep NUMA
+	srun --mpi=pmix /appl/bin/hostinfo
+	export CRAY_OMP_CHECK_AFFINITY=TRUE
+	
+	module load xthi  (if available)
+	srun --mpi=pmix -c $t -n 1 xthi
