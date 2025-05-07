@@ -25,6 +25,7 @@ Operational pending pull request https://github.com/fmihpc/vlasiator/pull/1118
 	module load LUMI/24.03
 	module load Boost/1.83.0-cpeGNU-24.03
 	module load partition/C
+	module load papi/7.1.0.1
 	./build_libraries.sh lumi_2403
 	export VLASIATOR_ARCH=lumi_2403
 
