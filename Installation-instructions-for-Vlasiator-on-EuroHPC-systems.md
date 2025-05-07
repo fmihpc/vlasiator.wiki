@@ -20,7 +20,7 @@ Operational pending pull request https://github.com/fmihpc/vlasiator/pull/1118
 
 Use pure login modules as base (do not purge or add modules to .bashrc).
 
-Library build not yet implemented
+Operational pending pull request https://github.com/fmihpc/vlasiator/pull/1118
 
 	module load LUMI/24.03
 	module load Boost/1.83.0-cpeGNU-24.03
