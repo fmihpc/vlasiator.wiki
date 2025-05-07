@@ -16,6 +16,8 @@ Operational pending pull request https://github.com/fmihpc/vlasiator/pull/1118
 	./build_libraries.sh lumi_hipcc
 	export VLASIATOR_ARCH=lumi_hipcc
 
+See LUMI-G launch instructions at https://docs.lumi-supercomputer.eu/runjobs/scheduled-jobs/lumig-job/ for job scripts
+
 ## LUMI-C
 
 Use pure login modules as base (do not purge or add modules to .bashrc).
@@ -28,6 +30,8 @@ Operational pending pull request https://github.com/fmihpc/vlasiator/pull/1118
 	module load papi/7.1.0.1
 	./build_libraries.sh lumi_2403
 	export VLASIATOR_ARCH=lumi_2403
+
+use `srun` to launch
 
 ## BSC MARE NOSTRUM 5 GPP (CPU)
 
