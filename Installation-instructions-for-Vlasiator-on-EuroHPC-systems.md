@@ -4,8 +4,6 @@
 
 Use pure login modules as base (do not purge or add modules to .bashrc)
 
-Operational pending pull request https://github.com/fmihpc/vlasiator/pull/1118
-
 	module load LUMI/24.03
 	module load partition/G
 	module load cpeAMD
@@ -21,8 +19,6 @@ See LUMI-G launch instructions at https://docs.lumi-supercomputer.eu/runjobs/sch
 ## LUMI-C
 
 Use pure login modules as base (do not purge or add modules to .bashrc).
-
-Operational pending pull request https://github.com/fmihpc/vlasiator/pull/1118
 
 	module load LUMI/24.03
 	module load Boost/1.83.0-cpeGNU-24.03
