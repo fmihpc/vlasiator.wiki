@@ -5,7 +5,7 @@ See also:
 * [Vlasiator on Turso (UH local cluster)](https://github.com/fmihpc/vlasiator/wiki/Vlasiator-on-Turso-(UH-local-cluster))
 
 ## Installing `dev` (as of September 2026 when #1360 is merged)
-PR #1360 is removing git submodules and handling them as the other libraries.
+PR [#1360](https://github.com/fmihpc/vlasiator/pull/1360) is removing git submodules and handling them as the other libraries.
 ```
 git clone https://github.com/fmihpc/vlasiator.git
 cd vlasiator
