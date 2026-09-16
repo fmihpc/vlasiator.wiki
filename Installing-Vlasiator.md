@@ -4,7 +4,19 @@ See also:
 * [[Installation instructions for Vlasiator on EuroHPC systems]]
 * [Vlasiator on Turso (UH local cluster)](https://github.com/fmihpc/vlasiator/wiki/Vlasiator-on-Turso-(UH-local-cluster))
 
-## These steps should be taken:
+## Installing `dev` (as of September 2026 when #1360 is merged)
+```
+git clone https://github.com/fmihpc/vlasiator.git
+cd vlasiator
+git checkout dev
+export VLASIATOR_ARCH=<arch>
+source modules/modules.sh
+./fetch_and_build_libraries.sh
+make
+```
+If you're on a machine where you want to fetch on a login node and build on a compute node, you can call `./fetch_libraries.sh` and then use a compute node to call `./build_fetched_libraries.sh` and `make`.
+
+## Older instructions for `master` or `dev` from before September 2026 – These steps should be taken:
 * Install libraries 
 * Clone Vlasiator _with submodule support_
 * Make new makefile for your machine in MAKE folder
